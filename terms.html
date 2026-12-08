@@ -1,12 +1,1135 @@
-<!DOCTYPE html><html><head><title>Terms & Medical Disclaimer</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:Arial;max-width:800px;margin:auto;padding:20px">
-<h1>Terms & Medical Disclaimer</h1>
-<h3>1. Not Medical Advice</h3>
-<p>All content on Drug Universe / Ask Dr. Devis is for informational purposes only. It does not constitute medical advice, diagnosis, or prescription. Always consult a licensed pharmacist or doctor in Uganda before taking any medication.</p>
-<h3>2. No Liability</h3>
-<p>We are not liable for any action taken based on information on this site.</p>
-<h3>3. Commission Accounting</h3>
-<p>Any commission / earnings display on the site before AdSense approval is a simulation for testing. Real earnings only come from approved ad networks and affiliate partners.</p>
-<h3>4. Ugandan Law</h3>
-<p>Governed by laws of Uganda.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Terms of Service and Medical Disclaimer for Drug Universe / Ask Dr. Devis. Informational and educational pharmacy platform governed by the laws of Uganda.">
+  <title>Terms &amp; Medical Disclaimer - Ask Dr. Devis | Drug Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-teal-soft: #ecfdf5;
+      --bg-amber-soft: #fffbeb;
+      --bg-red-soft: #fef2f2;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-primary: #0f766e;
+      --brand-primary-dark: #115e59;
+      --brand-primary-light: #14b8a6;
+      --brand-accent: #0284c7;
+      --warning-border: #f59e0b;
+      --warning-text: #92400e;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --container-max: 1120px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      line-height: 1.25;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: var(--brand-primary);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--brand-primary-dark);
+    }
+
+    ul, ol {
+      padding-left: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Reading Progress Bar */
+    .reading-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 200;
+      background: transparent;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+      transition: width 0.1s linear;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-primary-dark);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background-color: var(--bg-teal-soft);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 24px 24px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 8px 0;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    /* Hero Banner */
+    .legal-hero {
+      padding: 56px 0 48px;
+      background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.1), transparent 45%),
+                  linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .legal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--bg-amber-soft);
+      color: var(--warning-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .legal-hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .legal-hero-lead {
+      font-size: 1.06rem;
+      color: var(--text-secondary);
+      max-width: 740px;
+      margin-bottom: 24px;
+    }
+
+    .legal-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .legal-meta-bar strong {
+      color: var(--text-primary);
+    }
+
+    /* Alert Banners */
+    .alert-strip {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .alert-card {
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .alert-card.warning {
+      background: var(--bg-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-left: 5px solid var(--warning-border);
+    }
+
+    .alert-card.danger {
+      background: var(--bg-red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-left: 5px solid var(--danger-border);
+    }
+
+    .alert-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .alert-card.warning .alert-icon {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--warning-text);
+    }
+
+    .alert-card.danger .alert-icon {
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--danger-text);
+    }
+
+    .alert-card h2 {
+      font-size: 1.04rem;
+      margin-bottom: 4px;
+    }
+
+    .alert-card.warning h2 {
+      color: var(--warning-text);
+    }
+
+    .alert-card.danger h2 {
+      color: var(--danger-text);
+    }
+
+    .alert-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Main Layout: Sidebar TOC + Legal Content */
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 36px;
+      padding: 48px 0 72px;
+      align-items: start;
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 96px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-left: 3px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .toc-link:hover,
+    .toc-link.active {
+      background: var(--bg-teal-soft);
+      color: var(--brand-primary-dark);
+      border-left-color: var(--brand-primary);
+    }
+
+    .toc-actions {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Legal Document Sections */
+    .legal-document {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .legal-section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 92px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--brand-primary);
+      background: var(--bg-teal-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 10px;
+    }
+
+    .legal-section-card h3 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .legal-section-card p {
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      font-size: 0.97rem;
+    }
+
+    .legal-section-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-section-card ul,
+    .legal-section-card ol {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 12px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legal-highlight-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .legal-table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .legal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .legal-table th,
+    .legal-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .legal-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .legal-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Acknowledgement Card */
+    .ack-card {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ack-card h3 {
+      color: #ffffff;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .ack-card p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .ack-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ack-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .ack-checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: #5eead4;
+      cursor: pointer;
+    }
+
+    .ack-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #99f6e4;
+      display: none;
+    }
+
+    .ack-status.visible {
+      display: inline-block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 52px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand-title {
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .footer-text {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      max-width: 380px;
+    }
+
+    .footer-heading {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Print Styles */
+    @media print {
+      .site-header,
+      .toc-sidebar,
+      .ack-card,
+      .reading-progress-wrap,
+      .site-footer {
+        display: none;
+      }
+
+      .legal-layout {
+        grid-template-columns: 1fr;
+        padding: 0;
+      }
+
+      .legal-section-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .legal-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc-sidebar {
+        position: static;
+      }
+
+      .alert-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .header-actions .btn-outline {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .legal-section-card {
+        padding: 24px 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress-wrap" aria-hidden="true">
+    <div class="reading-progress-bar" id="readingProgressBar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Drug Universe Home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Drug Universe</span>
+          <span class="brand-subtitle">Ask Dr. Devis</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#not-medical-advice">Medical Disclaimer</a>
+        <a href="#commission-accounting">Commission Policy</a>
+        <a href="#ugandan-law">Ugandan Law</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline" id="printTermsBtn">Print Terms</button>
+        <a href="index.html" class="btn btn-primary">Back to Home</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="#not-medical-advice">1. Not Medical Advice</a>
+      <a href="#no-liability">2. No Liability</a>
+      <a href="#commission-accounting">3. Commission Accounting</a>
+      <a href="#ugandan-law">4. Ugandan Law</a>
+      <a href="index.html" class="btn btn-primary">Back to Home</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="legal-hero">
+    <div class="container">
+      <div class="legal-badge">Legal &amp; Clinical Safety Notice</div>
+      <h1>Terms &amp; Medical Disclaimer</h1>
+      <p class="legal-hero-lead">
+        Please read these Terms of Service and Medical Disclaimer carefully before using <strong>Drug Universe / Ask Dr. Devis</strong>. By accessing or using this platform, you agree to be bound by the terms, educational boundaries, and Ugandan legal governance outlined below.
+      </p>
+
+      <div class="legal-meta-bar">
+        <span><strong>Platform:</strong> Drug Universe (Ask Dr. Devis)</span>
+        <span><strong>Jurisdiction:</strong> Republic of Uganda</span>
+        <span><strong>Location:</strong> Kampala, Uganda</span>
+        <span><strong>Contact:</strong> <a href="mailto:phoenixdevis893@gmail.com">phoenixdevis893@gmail.com</a></span>
+      </div>
+
+      <div class="alert-strip">
+        <div class="alert-card warning" role="note">
+          <div class="alert-icon" aria-hidden="true">!</div>
+          <div>
+            <h2>Educational Information Only</h2>
+            <p>
+              Nothing on Drug Universe / Ask Dr. Devis replaces a consultation with a licensed pharmacist, medical doctor, or qualified healthcare provider in Uganda.
+            </p>
+          </div>
+        </div>
+
+        <div class="alert-card danger" role="alert">
+          <div class="alert-icon" aria-hidden="true">+</div>
+          <div>
+            <h2>Medical Emergencies</h2>
+            <p>
+              If you are experiencing a severe allergic reaction, overdose, difficulty breathing, or any medical emergency, stop reading and go to the nearest hospital or clinic immediately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Document Layout -->
+  <main class="container legal-layout">
+    <!-- Sticky Table of Contents -->
+    <aside class="toc-sidebar" aria-label="Document Sections">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#not-medical-advice" class="toc-link active">1. Not Medical Advice</a></li>
+        <li><a href="#no-liability" class="toc-link">2. No Liability</a></li>
+        <li><a href="#commission-accounting" class="toc-link">3. Commission Accounting</a></li>
+        <li><a href="#ugandan-law" class="toc-link">4. Ugandan Law</a></li>
+        <li><a href="#ai-limitations" class="toc-link">5. AI Education Boundaries</a></li>
+        <li><a href="#acceptable-use" class="toc-link">6. Acceptable Use</a></li>
+        <li><a href="#intellectual-property" class="toc-link">7. Intellectual Property</a></li>
+        <li><a href="#third-party-links" class="toc-link">8. Ads &amp; Third-Party Links</a></li>
+        <li><a href="#updates-contact" class="toc-link">9. Updates &amp; Contact</a></li>
+      </ul>
+
+      <div class="toc-actions">
+        <a href="about.html" class="btn btn-outline" style="width: 100%;">About Drug Universe</a>
+        <a href="index.html" class="btn btn-primary" style="width: 100%;">Back to Home</a>
+      </div>
+    </aside>
+
+    <!-- Legal Sections -->
+    <div class="legal-document">
+
+      <!-- Section 1: Not Medical Advice -->
+      <article class="legal-section-card" id="not-medical-advice">
+        <span class="section-tag">Section 1</span>
+        <h3>1. Not Medical Advice</h3>
+        <p>
+          All content on <strong>Drug Universe / Ask Dr. Devis</strong> is for informational purposes only. It does not constitute medical advice, diagnosis, or prescription. Always consult a licensed pharmacist or doctor in Uganda before taking any medication.
+        </p>
+        <div class="legal-highlight-box">
+          <strong>No Doctor-Patient or Pharmacist-Patient Relationship:</strong> Using Ask Dr. Devis, reading drug summaries, or submitting educational questions on this website does not create a clinical, medical, or pharmacist-patient relationship between you and Devis, Drug Universe, or any affiliated institution.
+        </div>
+        <p>
+          Specifically, you understand and agree to the following boundaries regarding all drug and pharmacy content presented on this platform:
+        </p>
+        <ul>
+          <li><strong>No Diagnosis:</strong> Drug Universe cannot examine you, review your physical symptoms, interpret laboratory tests, or diagnose any illness or medical condition.</li>
+          <li><strong>No Prescriptions:</strong> We do not prescribe, dispense, sell, or recommend specific prescription regimens for individual patients.</li>
+          <li><strong>Individual Variability:</strong> Appropriate medication dosing depends on age, weight, kidney and liver function, pregnancy or breastfeeding status, allergies, and concurrent conditions&mdash;factors that only a qualified clinician evaluating you in person can assess.</li>
+          <li><strong>Self-Medication Warning:</strong> Never start, stop, or alter the dose of any prescribed medication based solely on educational information read on this site.</li>
+        </ul>
+      </article>
+
+      <!-- Section 2: No Liability -->
+      <article class="legal-section-card" id="no-liability">
+        <span class="section-tag">Section 2</span>
+        <h3>2. No Liability</h3>
+        <p>
+          We are not liable for any action taken based on information on this site.
+        </p>
+        <p>
+          To the fullest extent permitted by applicable law, Drug Universe, Ask Dr. Devis, its founder, contributors, and hosting or technology partners disclaim all warranties&mdash;express or implied&mdash;including warranties of accuracy, completeness, fitness for a particular purpose, or non-infringement.
+        </p>
+        <ul>
+          <li><strong>Use at Your Own Risk:</strong> Your reliance on any educational explanation, dosage overview, interaction note, or pharmacy guidance on this website is strictly at your own risk.</li>
+          <li><strong>Exclusion of Damages:</strong> In no event shall Drug Universe or its founder be liable for any direct, indirect, incidental, consequential, special, or punitive damages, including adverse drug events, health complications, loss of data, or financial loss arising out of or in connection with your use of, or inability to use, this site.</li>
+          <li><strong>Information Currency:</strong> Pharmacology guidelines, national treatment protocols in Uganda, and drug safety advisories evolve continuously. While we strive to present clear educational concepts, we cannot guarantee that every page reflects the most recent regulatory update at every moment.</li>
+        </ul>
+      </article>
+
+      <!-- Section 3: Commission Accounting -->
+      <article class="legal-section-card" id="commission-accounting">
+        <span class="section-tag">Section 3</span>
+        <h3>3. Commission Accounting</h3>
+        <p>
+          Any commission / earnings display on the site before AdSense approval is a simulation for testing. Real earnings only come from approved ad networks and affiliate partners.
+        </p>
+        <p>
+          To maintain full transparency for users, testers, collaborators, and prospective advertising partners, Drug Universe distinguishes clearly between pre-approval interface simulations and live monetization:
+        </p>
+
+        <div class="legal-table-wrap">
+          <table class="legal-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Display Behavior</th>
+                <th>Financial Validity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pre-AdSense Approval (Testing)</strong></td>
+                <td>Simulated / placeholder commission or earnings metrics for UI and layout testing.</td>
+                <td>No real monetary value; not payable or withdrawable.</td>
+              </tr>
+              <tr>
+                <td><strong>Post-Approval (Live Partners)</strong></td>
+                <td>Verified reporting from approved ad networks (e.g., Google AdSense) and authorized affiliate partners.</td>
+                <td>Subject to the respective ad network or partner payout terms.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          No simulated dashboard figure, test counter, or sample revenue metric displayed during development constitutes a financial obligation, revenue guarantee, or accounting statement.
+        </p>
+      </article>
+
+      <!-- Section 4: Ugandan Law -->
+      <article class="legal-section-card" id="ugandan-law">
+        <span class="section-tag">Section 4</span>
+        <h3>4. Ugandan Law</h3>
+        <p>
+          Governed by laws of Uganda.
+        </p>
+        <p>
+          These Terms &amp; Medical Disclaimer, and any dispute, claim, or controversy arising out of or relating to your access to or use of Drug Universe / Ask Dr. Devis, shall be governed by and construed in accordance with the laws of the <strong>Republic of Uganda</strong>, without regard to conflict-of-law principles.
+        </p>
+        <div class="legal-highlight-box">
+          <strong>Jurisdiction &amp; Venue:</strong> Any legal proceedings arising from or related to these Terms or the operation of Drug Universe shall be subject to the exclusive jurisdiction of the competent courts located in <strong>Kampala, Uganda</strong>.
+        </div>
+        <p>
+          If you access Drug Universe from outside Uganda, you do so on your own initiative and are responsible for compliance with any applicable local laws in your jurisdiction, in addition to Ugandan law.
+        </p>
+      </article>
+
+      <!-- Section 5: AI Education Boundaries -->
+      <article class="legal-section-card" id="ai-limitations">
+        <span class="section-tag">Section 5</span>
+        <h3>5. AI-Powered Education Boundaries</h3>
+        <p>
+          Drug Universe uses AI-powered pharmacy education tools to help explain medication concepts clearly and reduce preventable medication errors in Africa. Users should understand how automated educational responses work:
+        </p>
+        <ul>
+          <li><strong>Automated Synthesis:</strong> AI-generated explanations are designed for general literacy and educational support, not individualized clinical decision-making.</li>
+          <li><strong>Potential for Omission:</strong> Automated systems may not account for rare contraindications, local formulary brand differences, or complex multi-drug regimens unique to your medical history.</li>
+          <li><strong>Verification Requirement:</strong> Always cross-check medication labels, package inserts, and pharmacist instructions before taking any medicine.</li>
+        </ul>
+      </article>
+
+      <!-- Section 6: Acceptable Use -->
+      <article class="legal-section-card" id="acceptable-use">
+        <span class="section-tag">Section 6</span>
+        <h3>6. Acceptable Use Policy</h3>
+        <p>
+          By using Drug Universe / Ask Dr. Devis, you agree to use the platform responsibly and lawfully. You agree not to:
+        </p>
+        <ol>
+          <li>Use the site to obtain, distribute, or promote illegal substances or unauthorized prescription medications.</li>
+          <li>Misrepresent educational content from Drug Universe as an official medical prescription or clinical clearance.</li>
+          <li>Attempt to disrupt, scrape, overload, reverse-engineer, or compromise the security or availability of the website.</li>
+          <li>Submit false, harmful, abusive, or misleading content through any form or interactive feature on the platform.</li>
+        </ol>
+      </article>
+
+      <!-- Section 7: Intellectual Property -->
+      <article class="legal-section-card" id="intellectual-property">
+        <span class="section-tag">Section 7</span>
+        <h3>7. Intellectual Property</h3>
+        <p>
+          All original text, branding, layout design, educational compilations, and graphics associated with <strong>Drug Universe</strong> and <strong>Ask Dr. Devis</strong> are the intellectual property of the platform founder unless otherwise stated.
+        </p>
+        <p>
+          You may view and print pages from this site for personal, non-commercial educational use, provided you retain all copyright, attribution, and medical disclaimer notices intact. Commercial redistribution or republication without prior written permission is prohibited.
+        </p>
+      </article>
+
+      <!-- Section 8: Third-Party Links & Advertising -->
+      <article class="legal-section-card" id="third-party-links">
+        <span class="section-tag">Section 8</span>
+        <h3>8. Advertising &amp; Third-Party Links</h3>
+        <p>
+          Once approved, Drug Universe may display advertisements served by authorized networks (such as Google AdSense) or include links to external health resources and affiliate partners.
+        </p>
+        <ul>
+          <li><strong>No Endorsement:</strong> The presence of an advertisement or external link does not imply clinical endorsement of any third-party product, supplement, or service by Ask Dr. Devis.</li>
+          <li><strong>External Policies:</strong> Third-party websites operate under their own terms of service and privacy policies. We are not responsible for the content or practices of external sites.</li>
+        </ul>
+      </article>
+
+      <!-- Section 9: Updates & Contact -->
+      <article class="legal-section-card" id="updates-contact">
+        <span class="section-tag">Section 9</span>
+        <h3>9. Changes to These Terms &amp; Contact Information</h3>
+        <p>
+          We may update these Terms &amp; Medical Disclaimer from time to time to reflect platform improvements, regulatory developments in Uganda, or advertising policy updates. Continued use of the site after changes are posted constitutes your acceptance of the revised terms.
+        </p>
+        <p>
+          If you have any questions about these Terms, our medical disclaimer, or commission accounting policies, please contact us:
+        </p>
+        <ul>
+          <li><strong>Platform:</strong> Drug Universe &ndash; Ask Dr. Devis</li>
+          <li><strong>Founder:</strong> Devis, PharmD Student, Victoria University Kampala</li>
+          <li><strong>Location:</strong> Kampala, Uganda</li>
+          <li><strong>Email:</strong> <a href="mailto:phoenixdevis893@gmail.com">phoenixdevis893@gmail.com</a></li>
+        </ul>
+      </article>
+
+      <!-- Interactive Acknowledgement -->
+      <section class="ack-card" aria-label="Terms Acknowledgement">
+        <h3>Reader Acknowledgement</h3>
+        <p>
+          Confirm that you understand Drug Universe / Ask Dr. Devis provides educational pharmacy information only and is governed by the laws of Uganda.
+        </p>
+        <div class="ack-controls">
+          <label class="ack-checkbox-label">
+            <input type="checkbox" id="ackTermsCheckbox">
+            <span>I have read and understood the Terms &amp; Medical Disclaimer</span>
+          </label>
+          <span class="ack-status" id="ackStatus">Acknowledged for this session</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">Ask Dr. Devis &mdash; Drug Universe</div>
+          <p class="footer-text">
+            Educational pharmacy platform founded in Kampala, Uganda. Content is for informational purposes only and is governed by the laws of Uganda.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Quick Links</div>
+          <div class="footer-links">
+            <a href="index.html">Back to Home</a>
+            <a href="about.html">About Ask Dr. Devis</a>
+            <a href="#not-medical-advice">1. Not Medical Advice</a>
+            <a href="#no-liability">2. No Liability</a>
+            <a href="#commission-accounting">3. Commission Accounting</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-heading">Jurisdiction &amp; Contact</div>
+          <div class="footer-links">
+            <span>Governed by Laws of Uganda</span>
+            <span>Kampala, Uganda</span>
+            <a href="mailto:phoenixdevis893@gmail.com">phoenixdevis893@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> Drug Universe &ndash; Ask Dr. Devis. All rights reserved.</span>
+        <a href="index.html" style="color: #5eead4; font-weight: 600;">Back to Home &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Dynamic footer year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Print button
+      const printBtn = document.getElementById('printTermsBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // Reading progress bar & active TOC highlighting
+      const progressBar = document.getElementById('readingProgressBar');
+      const tocLinks = document.querySelectorAll('.toc-link');
+      const sections = document.querySelectorAll('.legal-section-card');
+
+      function updateScrollState() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (progressBar && docHeight > 0) {
+          const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+          progressBar.style.width = pct + '%';
+        }
+
+        let currentId = '';
+        sections.forEach(function (sec) {
+          const top = sec.offsetTop - 130;
+          if (scrollTop >= top) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        if (currentId) {
+          tocLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+          });
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+      updateScrollState();
+
+      // Interactive Acknowledgement Checkbox
+      const ackCheckbox = document.getElementById('ackTermsCheckbox');
+      const ackStatus = document.getElementById('ackStatus');
+      if (ackCheckbox && ackStatus) {
+        ackCheckbox.addEventListener('change', function () {
+          ackStatus.classList.toggle('visible', ackCheckbox.checked);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
