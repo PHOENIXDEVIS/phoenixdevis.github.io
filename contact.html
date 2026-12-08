@@ -1,17 +1,1247 @@
-<!DOCTYPE html><html><head><title>Contact - Ask Dr. Devis</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:Arial;max-width:800px;margin:auto;padding:20px">
-<h1>Contact Us</h1>
-<p>Have a pharmacy question? Reach us:</p>
-<ul>
-<li>Email: phoenixdevis893@gmail.com</li>
-<li>WhatsApp: +256 794568447</li>
-<li>Location: Victoria University, Kampala, Uganda</li>
-<li>GitHub: github.com/PhoenixDevis</li>
-</ul>
-<form>
-<input placeholder="Your Email" style="width:100%;padding:10px;margin:5px 0"><br>
-<textarea placeholder="Your Message" style="width:100%;padding:10px;height:100px"></textarea><br>
-<button type="button" onclick="alert('Message received! We will reply via email.')">Send</button>
-</form>
-<a href="index.html">Back to Home</a>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Ask Dr. Devis - Drug Universe in Kampala, Uganda. Reach us via email, WhatsApp, GitHub, or our contact form for pharmacy education inquiries.">
+  <title>Contact - Ask Dr. Devis | Drug Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-teal-soft: #ecfdf5;
+      --bg-amber-soft: #fffbeb;
+      --bg-green-soft: #f0fdf4;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-primary: #0f766e;
+      --brand-primary-dark: #115e59;
+      --brand-primary-light: #14b8a6;
+      --brand-accent: #0284c7;
+      --whatsapp-green: #16a34a;
+      --whatsapp-green-dark: #15803d;
+      --warning-border: #f59e0b;
+      --warning-text: #92400e;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --container-max: 1120px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      line-height: 1.25;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: var(--brand-primary);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--brand-primary-dark);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-primary-dark);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp-green);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-green-dark);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background-color: var(--bg-teal-soft);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 24px 24px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 8px 0;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    /* Hero Section */
+    .contact-hero {
+      padding: 64px 0 56px;
+      background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(2, 132, 199, 0.08), transparent 40%),
+                  linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-teal-soft);
+      color: var(--brand-primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      border: 1px solid rgba(15, 118, 110, 0.18);
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .contact-hero h1 span {
+      color: var(--brand-primary);
+    }
+
+    .hero-lead {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .hero-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Section Base */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-header.centered {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* Contact Channels Grid */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .channel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .channel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .channel-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-teal-soft);
+      color: var(--brand-primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .channel-icon.wa {
+      background: var(--bg-green-soft);
+      color: var(--whatsapp-green);
+    }
+
+    .channel-card h2 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .channel-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    .channel-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .channel-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main Contact Workspace */
+    .contact-workspace {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .form-card-sub {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .topic-chip {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-page);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .topic-chip:hover,
+    .topic-chip.active {
+      background: var(--bg-teal-soft);
+      border-color: var(--brand-primary);
+      color: var(--brand-primary-dark);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .char-count {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--bg-page);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .consent-row input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--brand-primary);
+      flex-shrink: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .form-feedback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background: var(--bg-teal-soft);
+      color: var(--brand-primary-dark);
+      border: 1px solid rgba(15, 118, 110, 0.3);
+    }
+
+    .form-feedback.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    /* Info Sidebar */
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-list strong {
+      color: var(--text-primary);
+    }
+
+    .disclaimer-card {
+      background: var(--bg-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-left: 5px solid var(--warning-border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .disclaimer-card h3 {
+      font-size: 1.05rem;
+      color: var(--warning-text);
+      margin-bottom: 6px;
+    }
+
+    .disclaimer-card p {
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    /* FAQ Section */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 18px 22px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .faq-question:hover {
+      color: var(--brand-primary);
+    }
+
+    .faq-chevron {
+      font-size: 1.2rem;
+      transition: transform var(--transition);
+      color: var(--text-muted);
+    }
+
+    .faq-item.active .faq-chevron {
+      transform: rotate(45deg);
+      color: var(--brand-primary);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 12px 22px 18px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 52px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand-title {
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .footer-text {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      max-width: 380px;
+    }
+
+    .footer-heading {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .channels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .header-actions .btn-outline {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .channels-grid,
+      .form-row-2,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        padding: 24px 20px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Drug Universe Home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Drug Universe</span>
+          <span class="brand-subtitle">Ask Dr. Devis</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="terms.html">Terms</a>
+        <a href="#channels">Channels</a>
+        <a href="#message-form">Send Message</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/256794568447" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp</a>
+        <a href="index.html" class="btn btn-primary">Back to Home</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="terms.html">Terms</a>
+      <a href="#channels">Direct Channels</a>
+      <a href="#message-form">Send Message</a>
+      <a href="#faq">FAQ</a>
+      <a href="index.html" class="btn btn-primary">Back to Home</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="contact-hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span>Victoria University, Kampala, Uganda</span>
+        <span aria-hidden="true">&bull;</span>
+        <span>Ask Dr. Devis Support</span>
+      </div>
+      <h1>Contact <span>Us</span></h1>
+      <p class="hero-lead">
+        Have a pharmacy question, educational inquiry, or collaboration idea for <strong>Drug Universe</strong>? Reach us directly via email, WhatsApp, or the message form below.
+      </p>
+      <div class="hero-quick-actions">
+        <a href="mailto:phoenixdevis893@gmail.com" class="btn btn-primary">Email Us Directly</a>
+        <a href="https://wa.me/256794568447" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat on WhatsApp</a>
+        <a href="https://github.com/PhoenixDevis" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Channels Section -->
+  <section class="section" id="channels">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Reach Out</span>
+        <h2 class="section-title">Direct Contact Channels</h2>
+        <p class="section-subtitle">
+          Choose the most convenient way to connect with the Ask Dr. Devis &ndash; Drug Universe team.
+        </p>
+      </div>
+
+      <div class="channels-grid">
+        <article class="channel-card">
+          <div>
+            <div class="channel-icon" aria-hidden="true">@</div>
+            <h2>Email</h2>
+            <p class="channel-value">phoenixdevis893@gmail.com</p>
+            <p class="channel-desc">Best for detailed pharmacy education questions, feedback, and partnerships.</p>
+          </div>
+          <a href="mailto:phoenixdevis893@gmail.com" class="channel-link">Send Email &rarr;</a>
+        </article>
+
+        <article class="channel-card">
+          <div>
+            <div class="channel-icon wa" aria-hidden="true">WA</div>
+            <h2>WhatsApp</h2>
+            <p class="channel-value">+256 794568447</p>
+            <p class="channel-desc">Quick messaging for Ugandan &amp; international learners and community inquiries.</p>
+          </div>
+          <a href="https://wa.me/256794568447" target="_blank" rel="noopener noreferrer" class="channel-link">Open WhatsApp &rarr;</a>
+        </article>
+
+        <article class="channel-card">
+          <div>
+            <div class="channel-icon" aria-hidden="true">VU</div>
+            <h2>Location</h2>
+            <p class="channel-value">Victoria University, Kampala, Uganda</p>
+            <p class="channel-desc">Rooted in Kampala, serving pharmacy literacy across Uganda and Africa.</p>
+          </div>
+          <a href="about.html#founder" class="channel-link">About the Founder &rarr;</a>
+        </article>
+
+        <article class="channel-card">
+          <div>
+            <div class="channel-icon" aria-hidden="true">GH</div>
+            <h2>GitHub</h2>
+            <p class="channel-value">github.com/PhoenixDevis</p>
+            <p class="channel-desc">Follow technical updates, open-source tools, and Drug Universe development.</p>
+          </div>
+          <a href="https://github.com/PhoenixDevis" target="_blank" rel="noopener noreferrer" class="channel-link">View GitHub &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message Form & Info Workspace -->
+  <section class="section section-alt" id="message-form">
+    <div class="container">
+      <div class="contact-workspace">
+
+        <!-- Contact Form -->
+        <div class="form-card">
+          <h2>Send a Message</h2>
+          <p class="form-card-sub">
+            Select a topic or write your message below. We will reply via email.
+          </p>
+
+          <div class="topic-chips" id="topicChips" role="group" aria-label="Inquiry Topic">
+            <button type="button" class="topic-chip active" data-topic="Pharmacy Question">Pharmacy Question</button>
+            <button type="button" class="topic-chip" data-topic="Dosage & Interactions">Dosage &amp; Interactions</button>
+            <button type="button" class="topic-chip" data-topic="Feedback & Suggestions">Feedback</button>
+            <button type="button" class="topic-chip" data-topic="Partnership / Academic">Partnership</button>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <input type="hidden" id="selectedTopic" value="Pharmacy Question">
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="userName">Your Name (Optional)</label>
+                <input type="text" id="userName" class="form-control" placeholder="e.g. Sarah Namukasa">
+              </div>
+
+              <div class="form-group">
+                <label for="userEmail">Your Email *</label>
+                <input type="email" id="userEmail" class="form-control" placeholder="Your Email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="userMessage">
+                <span>Your Message *</span>
+                <span class="char-count" id="charCount">0 / 1000</span>
+              </label>
+              <textarea id="userMessage" class="form-control" maxlength="1000" placeholder="Your Message" required></textarea>
+            </div>
+
+            <label class="consent-row">
+              <input type="checkbox" id="consentCheck" checked>
+              <span>I understand that Drug Universe provides educational pharmacy information only and does not replace a licensed doctor or pharmacist.</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="sendBtn">Send</button>
+              <button type="button" class="btn btn-outline" id="sendEmailClientBtn">Open in Email App</button>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" role="status"></div>
+          </form>
+        </div>
+
+        <!-- Sidebar Info -->
+        <aside class="info-stack">
+          <div class="info-card">
+            <h3>Response &amp; Availability</h3>
+            <ul class="info-list">
+              <li>
+                <span>Primary Email</span>
+                <strong>phoenixdevis893@gmail.com</strong>
+              </li>
+              <li>
+                <span>WhatsApp Line</span>
+                <strong>+256 794568447</strong>
+              </li>
+              <li>
+                <span>Academic Base</span>
+                <strong>Victoria University, Kampala</strong>
+              </li>
+              <li>
+                <span>Time Zone</span>
+                <strong>EAT (UTC+3)</strong>
+              </li>
+              <li>
+                <span>Typical Reply</span>
+                <strong>Within 24&ndash;48 hours</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="disclaimer-card" role="note">
+            <h3>Educational Use Reminder</h3>
+            <p>
+              Do not send urgent medical emergencies through this form. Content on Drug Universe / Ask Dr. Devis is for educational purposes only. Always consult a licensed pharmacist or doctor in Uganda before taking any medication.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-eyebrow">Support FAQ</span>
+        <h2 class="section-title">Before You Reach Out</h2>
+        <p class="section-subtitle">
+          Quick answers about contacting Ask Dr. Devis and what to expect.
+        </p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What kind of questions can I send through this contact page?</span>
+            <span class="faq-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              You can send general pharmacy education questions, suggestions for Drug Universe features, bug reports, or academic and community health collaboration inquiries.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Can I get a personal prescription via WhatsApp or email?</span>
+            <span class="faq-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              No. Drug Universe / Ask Dr. Devis provides educational information only and cannot diagnose conditions or issue prescriptions. Always visit a licensed clinic, hospital, or pharmacy in Uganda for personal medical care.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Where is Drug Universe based?</span>
+            <span class="faq-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Drug Universe is founded by Devis, a PharmD student at Victoria University in Kampala, Uganda.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How can developers or pharmacy students contribute?</span>
+            <span class="faq-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Connect via GitHub at <a href="https://github.com/PhoenixDevis" target="_blank" rel="noopener noreferrer">github.com/PhoenixDevis</a> or email <a href="mailto:phoenixdevis893@gmail.com">phoenixdevis893@gmail.com</a> with your background and ideas.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">Ask Dr. Devis &mdash; Drug Universe</div>
+          <p class="footer-text">
+            Making trusted drug information accessible in Uganda and reducing medication errors in Africa through AI-powered pharmacy education.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Pages</div>
+          <div class="footer-links">
+            <a href="index.html">Back to Home</a>
+            <a href="about.html">About Us</a>
+            <a href="terms.html">Terms &amp; Medical Disclaimer</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-heading">Contact Details</div>
+          <div class="footer-links">
+            <span>Victoria University, Kampala, Uganda</span>
+            <a href="mailto:phoenixdevis893@gmail.com">phoenixdevis893@gmail.com</a>
+            <a href="https://wa.me/256794568447" target="_blank" rel="noopener noreferrer">WhatsApp: +256 794568447</a>
+            <a href="https://github.com/PhoenixDevis" target="_blank" rel="noopener noreferrer">github.com/PhoenixDevis</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> Drug Universe &ndash; Ask Dr. Devis. Educational use only.</span>
+        <a href="index.html" style="color: #5eead4; font-weight: 600;">Back to Home &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Dynamic footer year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Topic chip selection
+      const topicChips = document.querySelectorAll('.topic-chip');
+      const selectedTopicInput = document.getElementById('selectedTopic');
+      topicChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          topicChips.forEach(function (c) {
+            c.classList.remove('active');
+          });
+          chip.classList.add('active');
+          if (selectedTopicInput) {
+            selectedTopicInput.value = chip.getAttribute('data-topic') || 'Pharmacy Question';
+          }
+        });
+      });
+
+      // Live character counter
+      const messageInput = document.getElementById('userMessage');
+      const charCountEl = document.getElementById('charCount');
+      if (messageInput && charCountEl) {
+        messageInput.addEventListener('input', function () {
+          charCountEl.textContent = messageInput.value.length + ' / 1000';
+        });
+      }
+
+      // Form validation and submission
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+      const emailInput = document.getElementById('userEmail');
+      const nameInput = document.getElementById('userName');
+      const consentCheck = document.getElementById('consentCheck');
+      const sendEmailClientBtn = document.getElementById('sendEmailClientBtn');
+
+      function validateForm() {
+        const email = emailInput ? emailInput.value.trim() : '';
+        const message = messageInput ? messageInput.value.trim() : '';
+
+        if (!email || !email.includes('@')) {
+          formFeedback.className = 'form-feedback error';
+          formFeedback.textContent = 'Please enter a valid email address so we can reply.';
+          return false;
+        }
+        if (!message) {
+          formFeedback.className = 'form-feedback error';
+          formFeedback.textContent = 'Please enter your message before sending.';
+          return false;
+        }
+        if (consentCheck && !consentCheck.checked) {
+          formFeedback.className = 'form-feedback error';
+          formFeedback.textContent = 'Please acknowledge the educational use notice to continue.';
+          return false;
+        }
+        return true;
+      }
+
+      if (contactForm && formFeedback) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!validateForm()) return;
+
+          formFeedback.className = 'form-feedback success';
+          formFeedback.textContent = 'Message received! We will reply via email.';
+          contactForm.reset();
+          if (charCountEl) charCountEl.textContent = '0 / 1000';
+          if (consentCheck) consentCheck.checked = true;
+        });
+      }
+
+      if (sendEmailClientBtn) {
+        sendEmailClientBtn.addEventListener('click', function () {
+          const name = nameInput ? nameInput.value.trim() : '';
+          const email = emailInput ? emailInput.value.trim() : '';
+          const message = messageInput ? messageInput.value.trim() : '';
+          const topic = selectedTopicInput ? selectedTopicInput.value : 'Pharmacy Question';
+
+          const subject = encodeURIComponent('[Drug Universe - ' + topic + '] Inquiry');
+          const body = encodeURIComponent(
+            'Name: ' + (name || 'Not provided') +
+            '\nReply Email: ' + (email || 'Not provided') +
+            '\nTopic: ' + topic +
+            '\n\nMessage:\n' + message
+          );
+
+          window.location.href = 'mailto:phoenixdevis893@gmail.com?subject=' + subject + '&body=' + body;
+        });
+      }
+
+      // FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function (item) {
+        const btn = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        if (!btn || !answer) return;
+
+        btn.addEventListener('click', function () {
+          const isActive = item.classList.contains('active');
+
+          faqItems.forEach(function (other) {
+            other.classList.remove('active');
+            const otherBtn = other.querySelector('.faq-question');
+            const otherAns = other.querySelector('.faq-answer');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            if (otherAns) otherAns.style.maxHeight = null;
+          });
+
+          if (!isActive) {
+            item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
