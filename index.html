@@ -77,7 +77,83 @@
                     <p class="text-[11px] text-slate-400 font-medium">Makerere &amp; Victoria University Kampala | Ask Dr. DEVIS</p>
                 </div>
             </div>
+<ul id="pdf-list" class="pdf-list">
+  <li class="pdf-card">Loading documents...</li>
+</ul>
 
+<script>
+  const owner = "PHOENIXDEVIS";
+  const repo = "DRUG UNIVERSE";
+  const folder = "pdfs";
+
+  function formatSize(bytes) {
+    if (bytes >= 1048576) return `${(bytes / 1048576).toFixed(1)} MB`;
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  }
+
+  fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`)
+    .then((res) => {
+      if (!res.ok) throw new Error("Failed to fetch folder");
+      return res.json();
+    })
+    .then((files) => {
+      const list = document.getElementById("pdf-list");
+      list.innerHTML = "";
+
+      const pdfs = Array.isArray(files)
+        ? files.filter((f) => f.type === "file" && f.name.toLowerCase().endsWith(".pdf"))
+        : [];
+
+      if (pdfs.length === 0) {
+        list.innerHTML = '<li class="pdf-card">No PDFs found.</li>';
+        return;
+      }
+
+      pdfs.forEach((file) => {
+        const filePath = `${folder}/${encodeURIComponent(file.name)}`;
+
+        const li = document.createElement("li");
+        li.className = "pdf-card";
+
+        const info = document.createElement("div");
+        info.className = "pdf-info";
+
+        const title = document.createElement("span");
+        title.className = "pdf-title";
+        title.textContent = file.name.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ");
+
+        const meta = document.createElement("span");
+        meta.className = "pdf-meta";
+        meta.textContent = `PDF • ${formatSize(file.size)}`;
+
+        info.append(title, meta);
+
+        const actions = document.createElement("div");
+        actions.className = "pdf-actions";
+
+        const viewBtn = document.createElement("a");
+        viewBtn.className = "btn btn-view";
+        viewBtn.href = filePath;
+        viewBtn.target = "_blank";
+        viewBtn.rel = "noopener noreferrer";
+        viewBtn.textContent = "View";
+
+        const downloadBtn = document.createElement("a");
+        downloadBtn.className = "btn btn-download";
+        downloadBtn.href = filePath;
+        downloadBtn.download = file.name;
+        downloadBtn.textContent = "Download";
+
+        actions.append(viewBtn, downloadBtn);
+        li.append(info, actions);
+        list.appendChild(li);
+      });
+    })
+    .catch(() => {
+      document.getElementById("pdf-list").innerHTML =
+        '<li class="pdf-card">Could not load PDFs.</li>';
+    });
+</script>
             <!-- Search Bar + Category Dropdown Arrow -->
             <div class="w-full lg:flex-1 max-w-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div class="relative flex-1">
