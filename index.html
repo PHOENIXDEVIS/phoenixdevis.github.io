@@ -77,61 +77,6 @@
                     <p class="text-[11px] text-slate-400 font-medium"> Victoria University Kampala | Ask Dr. DEVIS N</p>
                 </div>
             </div>
-            <button
-  id="openImagesBtn"
-  style="padding:12px 24px;background:#2563eb;color:#fff;border:none;font-family:sans-serif;font-size:16px;font-weight:600;border-radius:8px;cursor:pointer;"
->
-  Open My Images
-</button>
-
-<div
-  id="githubGallery"
-  style="display:none;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;"
-></div>
-
-<script>
-  const btn = document.getElementById("openImagesBtn");
-  const gallery = document.getElementById("githubGallery");
-  let loaded = false;
-
-  btn.addEventListener("click", async () => {
-    if (gallery.style.display === "grid") {
-      gallery.style.display = "none";
-      btn.textContent = "Open My Images";
-      return;
-    }
-
-    gallery.style.display = "grid";
-    btn.textContent = "Hide Images";
-    if (loaded) return;
-
-    gallery.innerHTML = "<p>Loading images...</p>";
-    try {
-      const res = await fetch("https://api.github.com/repos/PHOENIXDEVIS/phoenixdevis.github.io/contents/images");
-      const files = await res.json();
-      const images = Array.isArray(files)
-        ? files.filter(f => /\.(jpe?g|png|gif|webp|svg)$/i.test(f.name))
-        : [];
-
-      if (!images.length) {
-        gallery.innerHTML = "<p>No images found in the images folder.</p>";
-        return;
-      }
-
-      gallery.innerHTML = images
-        .map(
-          img => `
-            <a href="${img.download_url}" target="_blank" rel="noopener noreferrer">
-              <img src="${img.download_url}" alt="${img.name}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;">
-            </a>`
-        )
-        .join("");
-      loaded = true;
-    } catch (err) {
-      gallery.innerHTML = "<p>Could not load images from GitHub.</p>";
-    }
-  });
-</script>
             <!-- Search Bar + Category Dropdown Arrow -->
             <div class="w-full lg:flex-1 max-w-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div class="relative flex-1">
@@ -380,7 +325,62 @@
                         <a href="Pharmaceutical%20Compounding%20and%20Dispensing%20(www.myuptodate.com).pdf" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1.5 text-cyan-400"><i class="fa-solid fa-file-pdf"></i> Pharmaceutical Compounding and Dispensing</a>
                         <a href="Prescription%20presentation.pptx" class="hover:underline flex items-center gap-1.5 text-cyan-400"><i class="fa-solid fa-file-powerpoint"></i> Medical Prescriptions</a>
                         <a href="Principal%20of%20Dispensing%20(1).pptx" class="hover:underline flex items-center gap-1.5 text-cyan-400"><i class="fa-<h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">Principal of Dispensing</h4>
-                    </div>
+                         <button
+  id="openImagesBtn"
+  style="padding:12px 24px;background:#2563eb;color:#fff;border:none;font-family:sans-serif;font-size:16px;font-weight:600;border-radius:8px;cursor:pointer;"
+>
+  Open My Images
+</button>
+
+<div
+  id="githubGallery"
+  style="display:none;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;"
+></div>
+
+<script>
+  const btn = document.getElementById("openImagesBtn");
+  const gallery = document.getElementById("githubGallery");
+  let loaded = false;
+
+  btn.addEventListener("click", async () => {
+    if (gallery.style.display === "grid") {
+      gallery.style.display = "none";
+      btn.textContent = "Open My Images";
+      return;
+    }
+
+    gallery.style.display = "grid";
+    btn.textContent = "Hide Images";
+    if (loaded) return;
+
+    gallery.innerHTML = "<p>Loading images...</p>";
+    try {
+      const res = await fetch("https://api.github.com/repos/PHOENIXDEVIS/phoenixdevis.github.io/contents/images");
+      const files = await res.json();
+      const images = Array.isArray(files)
+        ? files.filter(f => /\.(jpe?g|png|gif|webp|svg)$/i.test(f.name))
+        : [];
+
+      if (!images.length) {
+        gallery.innerHTML = "<p>No images found in the images folder.</p>";
+        return;
+      }
+
+      gallery.innerHTML = images
+        .map(
+          img => `
+            <a href="${img.download_url}" target="_blank" rel="noopener noreferrer">
+              <img src="${img.download_url}" alt="${img.name}" style="width:100%;height:160px;object-fit:cover;border-radius:8px;">
+            </a>`
+        )
+        .join("");
+      loaded = true;
+    } catch (err) {
+      gallery.innerHTML = "<p>Could not load images from GitHub.</p>";
+    }
+  });
+</script>
+                        </div>
                 </div>
                 <div class="space-y-2">
                     <div class="flex flex-wrap gap-2">
