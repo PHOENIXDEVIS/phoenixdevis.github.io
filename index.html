@@ -55,17 +55,100 @@
             text-transform: uppercase;
             white-space: nowrap;
         }
+
+        /* === PREMIUM EYE-COMFORT READING PALETTE & GLASSMORPHISM DESIGN SYSTEM === */
+        :root {
+            --du-bg-base: #0b1220;
+            --du-text-primary: #e8eef7;
+            --du-text-secondary: #b8c6db;
+            --du-accent-teal: #5eead4;
+            --du-accent-gold: #fcd34d;
+        }
+        body {
+            background: radial-gradient(circle at 14% 16%, rgba(45, 212, 191, 0.14), transparent 38%),
+                        radial-gradient(circle at 86% 14%, rgba(99, 102, 241, 0.15), transparent 36%),
+                        radial-gradient(circle at 72% 80%, rgba(16, 185, 129, 0.11), transparent 42%),
+                        radial-gradient(circle at 20% 84%, rgba(245, 158, 11, 0.08), transparent 38%),
+                        linear-gradient(160deg, #0b1220 0%, #10192d 48%, #0d1526 100%) !important;
+            background-attachment: fixed;
+            color: var(--du-text-primary) !important;
+            line-height: 1.6;
+        }
+        p, span, li {
+            letter-spacing: 0.005em;
+        }
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(22, 33, 56, 0.62), rgba(30, 44, 72, 0.42)) !important;
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+            border: 1px solid rgba(203, 213, 225, 0.14) !important;
+            box-shadow: 0 16px 44px -12px rgba(4, 9, 20, 0.68), inset 0 1px 0 rgba(248, 250, 252, 0.14) !important;
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(20, 31, 52, 0.58), rgba(29, 43, 70, 0.36)) !important;
+            backdrop-filter: blur(14px) saturate(150%) !important;
+            -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+            border: 1px solid rgba(203, 213, 225, 0.12) !important;
+            box-shadow: 0 10px 30px -10px rgba(4, 9, 20, 0.62), inset 0 1px 0 rgba(248, 250, 252, 0.11) !important;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(94, 234, 212, 0.42) !important;
+            box-shadow: 0 16px 36px -10px rgba(45, 212, 191, 0.20), inset 0 1px 0 rgba(248, 250, 252, 0.18) !important;
+        }
+        .glass-header {
+            background: linear-gradient(180deg, rgba(14, 22, 38, 0.84), rgba(18, 28, 48, 0.68)) !important;
+            backdrop-filter: blur(22px) saturate(175%) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+            border-bottom: 1px solid rgba(203, 213, 225, 0.14) !important;
+            box-shadow: 0 10px 32px -10px rgba(4, 9, 20, 0.78) !important;
+        }
+        .glass-input {
+            background: rgba(11, 18, 32, 0.62) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(203, 213, 225, 0.16) !important;
+            color: #f1f5f9 !important;
+        }
+        .glass-btn {
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            box-shadow: inset 0 1px 0 rgba(248, 250, 252, 0.15), 0 4px 14px rgba(4, 9, 20, 0.45);
+        }
+        .glass-modal {
+            background: linear-gradient(145deg, rgba(19, 29, 50, 0.88), rgba(15, 23, 42, 0.76)) !important;
+            backdrop-filter: blur(24px) saturate(170%) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+            border: 1px solid rgba(203, 213, 225, 0.18) !important;
+            box-shadow: 0 26px 64px -12px rgba(2, 6, 16, 0.85), inset 0 1px 0 rgba(248, 250, 252, 0.16) !important;
+        }
+        footer {
+            background: linear-gradient(180deg, rgba(16, 25, 45, 0.74), rgba(11, 18, 32, 0.88)) !important;
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+            border-top: 1px solid rgba(203, 213, 225, 0.14) !important;
+        }
+        @keyframes chatPop {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .chat-animate { animation: chatPop 0.22s ease-out; }
+        /* Defensive fallback for offline/slow CDN rendering */
+        svg.w-7.h-7 { width: 1.75rem; height: 1.75rem; }
+        svg.w-3\.5.h-3\.5 { width: 0.875rem; height: 0.875rem; }
+        .hidden { display: none; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-slate-950">
 
     <!-- HEADER WITH LOGO, LIVE SEARCH & DISAPPEARING CATEGORY DROPDOWN -->
-    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50 shadow-xl">
+    <header class="glass-header sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
             <!-- Graphic Logo -->
             <div class="flex items-center space-x-3 cursor-pointer shrink-0" onclick="window.scrollTo({top:0, behavior:'smooth'})">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-400 to-cyan-400 flex items-center justify-center shadow-lg logo-glow border border-teal-300/40">
-                    <svg class="w-7 h-7 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <svg width="28" height="28" class="w-7 h-7 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM12 9v6m-3-3h6"/>
                     </svg>
                 </div>
@@ -84,7 +167,7 @@
                         <i class="fa-solid fa-magnifying-glass text-xs"></i>
                     </span>
                     <input type="text" id="globalSearchInput" placeholder="Search 250+ drugs by generic, brand, MoA, PK..."
-                        class="w-full bg-slate-950 text-sm text-white placeholder-slate-400 pl-9 pr-9 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/20 transition-all"
+                        class="w-full glass-input text-sm text-white placeholder-slate-400 pl-9 pr-9 py-2.5 rounded-xl focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-500/20 transition-all"
                         onkeyup="handleGlobalSearch()" autocomplete="off">
                     <button type="button" id="searchClearBtn" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-slate-400 hover:text-white hidden" onclick="clearSearchBox()">
                         <i class="fa-solid fa-circle-xmark"></i>
@@ -95,7 +178,7 @@
                 <!-- Category Dropdown Arrow -->
                 <div class="relative shrink-0" id="headerCategoryDropdownWrapper">
                     <button type="button" id="headerCategoryToggleBtn" onclick="toggleHeaderCategoryDropdown()"
-                        class="w-full sm:w-56 bg-slate-950 hover:bg-slate-800 text-xs font-semibold text-teal-300 px-3.5 py-2.5 rounded-xl border border-slate-700 hover:border-teal-500/50 transition-all flex items-center justify-between gap-2">
+                        class="w-full sm:w-56 glass-input hover:bg-slate-800/70 text-xs font-semibold text-teal-300 px-3.5 py-2.5 rounded-xl hover:border-teal-500/50 transition-all flex items-center justify-between gap-2">
                         <span class="flex items-center gap-2 truncate">
                             <i class="fa-solid fa-layer-group text-teal-400"></i>
                             <span id="headerCategorySelectedLabel" class="truncate">All Categories</span>
@@ -111,8 +194,8 @@
                 <a href="#tutorialsSection" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 px-3 py-2 rounded-xl text-xs font-bold border border-slate-700 flex items-center space-x-1.5">
                     <i class="fa-solid fa-graduation-cap"></i><span>Tutorials</span>
                 </a>
-                <a href="#videosSection" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 px-3 py-2 rounded-xl text-xs font-bold border border-slate-700 flex items-center space-x-1.5">
-                    <i class="fa-solid fa-circle-play"></i><span>Videos</span>
+                <a href="videos/" target="_blank" rel="noopener noreferrer" title="Open Video Folder" class="glass-btn bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 px-3 py-2 rounded-xl text-xs font-bold border border-emerald-400/30 flex items-center space-x-1.5 transition-all">
+                    <i class="fa-solid fa-folder-open"></i><span>Video Folder</span>
                 </a>
                 <button type="button" onclick="toggleAdminDashboardModal()" class="bg-teal-600 hover:bg-teal-500 text-slate-950 font-extrabold px-3 py-2 rounded-xl text-xs flex items-center space-x-1.5 shadow-md">
                     <i class="fa-solid fa-shield-halved"></i><span>Admin</span>
@@ -120,8 +203,9 @@
             </div>
         </div>
     </header>
+    <main class="max-w-7xl mx-auto w-full px-4 py-6 space-y-8 flex-1">
         <!-- TUTORIALS & WATERMARKED CLINICAL IMAGES -->
-        <section id="tutorialsSection" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+        <section id="tutorialsSection" class="glass-panel rounded-2xl p-6 space-y-6">
             <div>
                 <span class="bg-cyan-500/20 text-cyan-300 text-xs font-semibold px-3 py-1 rounded-full border border-cyan-500/30 uppercase tracking-wider">Interactive Pharmacology Tutorials</span>
                 <h2 class="text-2xl font-black text-white mt-2">Clinical Study Modules &amp; Watermarked Visuals</h2>
@@ -164,7 +248,7 @@
         </section>
         <!-- MAIN DATABASE & ONCOLOGY SECTION -->
         <div id="databaseSection" class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            <aside class="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl h-fit lg:sticky lg:top-24">
+            <aside class="lg:col-span-1 glass-panel rounded-2xl p-4 h-fit lg:sticky lg:top-24">
                 <div class="flex justify-between items-center mb-3 px-2">
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Categories (32)</h2>
                     <span class="text-[10px] bg-teal-500/20 text-teal-400 px-2 py-0.5 rounded font-mono">Active</span>
@@ -174,7 +258,7 @@
 
             <div class="lg:col-span-3 space-y-6">
                 <!-- ONCOLOGY MATRIX -->
-                <div id="oncologySection" class="bg-gradient-to-br from-rose-950 via-slate-900 to-indigo-950 border border-rose-900/40 rounded-2xl p-6 shadow-xl">
+                <div id="oncologySection" class="glass-panel bg-gradient-to-br from-rose-950/60 via-slate-900/50 to-indigo-950/60 border border-rose-500/25 rounded-2xl p-6">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                         <div>
                             <span class="bg-rose-500/20 text-rose-300 text-xs font-semibold px-3 py-1 rounded-full border border-rose-500/30 uppercase tracking-wider">Oncology Special Matrix</span>
@@ -186,7 +270,7 @@
                 </div>
 
                 <!-- GENERAL MEDICINES REPOSITORY -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="glass-panel rounded-2xl p-6">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
                         <div>
                             <h2 class="text-xl font-bold text-white" id="activeCategoryTitle">All Categories Repository</h2>
@@ -199,10 +283,55 @@
                 </div>
             </div>
         </div>
+
+        <!-- VIDEOS & PHARMACOLOGY DEMONSTRATIONS SECTION -->
+        <section id="videosSection" class="glass-panel rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-emerald-500/20 text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/30 uppercase tracking-wider">Video Lectures &amp; Channel</span>
+                    <h2 class="text-2xl font-black text-white mt-2">Pharmacology Video Demonstrations</h2>
+                    <p class="text-xs text-slate-400 mt-1">Watch interactive lectures, like, subscribe to Dr. Devis N, toggle automatic playback, or post comments.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="channelSubscribeBtn" onclick="toggleChannelSubscribe()" class="glass-btn bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-400/35 flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-bell"></i>
+                        <span id="channelSubscribeLabel">Subscribe</span>
+                        <span id="channelSubscriberCount" class="bg-slate-950/60 px-1.5 py-0.5 rounded-md text-[10px] font-mono">12.4K</span>
+                    </button>
+                    <button type="button" id="globalAutoPlayBtn" onclick="toggleAutoPlayMode()" class="glass-btn bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 px-3.5 py-2 rounded-xl text-xs font-bold border border-cyan-400/30 flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span id="globalAutoPlayLabel">Automatic: OFF</span>
+                    </button>
+                    <a href="videos/" target="_blank" rel="noopener noreferrer" class="glass-btn bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-400/30 flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>Open Video Folder</span>
+                    </a>
+                </div>
+            </div>
+            <div id="videoFilterTabs" class="flex flex-wrap gap-2"></div>
+            <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            <div id="folderVideosStatus" class="hidden text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-4 py-2.5"></div>
+        </section>
+
+        <!-- STUDY FILES & PORTAL METRICS -->
+        <section id="studyResourcesSection" class="glass-panel rounded-2xl p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="bg-teal-500/20 text-teal-300 text-xs font-semibold px-3 py-1 rounded-full border border-teal-500/30 uppercase tracking-wider">Student Downloads &amp; Metrics</span>
+                    <h2 class="text-xl font-black text-white mt-2">Downloadable Lecture Notes &amp; Calculators</h2>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <div class="glass-card px-3 py-1.5 rounded-xl"><span class="text-slate-400">Drugs:</span> <strong id="statTotalDrugsCount" class="text-teal-300 font-mono">250+</strong></div>
+                    <div class="glass-card px-3 py-1.5 rounded-xl"><span class="text-slate-400">Views:</span> <strong id="statTotalViews" class="text-cyan-300 font-mono">184,920</strong></div>
+                    <div class="glass-card px-3 py-1.5 rounded-xl"><span class="text-slate-400">Revenue:</span> <strong id="statAdsenseEarnings" class="text-emerald-300 font-mono">$2140.75</strong></div>
+                </div>
+            </div>
+            <div id="downloadFilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+        </section>
     </main>
     <!-- ADMIN DASHBOARD MODAL -->
     <div id="adminDashboardModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-slate-900 border border-teal-500/40 rounded-2xl max-w-3xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+        <div class="glass-modal border border-teal-500/40 rounded-2xl max-w-3xl w-full p-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button type="button" onclick="toggleAdminDashboardModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white font-bold text-xl">&times;</button>
             <h3 class="text-xl font-bold text-teal-400 mb-4">Admin Control &amp; File Upload Dashboard</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -245,7 +374,7 @@
 
     <!-- DETAILED DRUG PROFILE MODAL -->
     <div id="drugDetailModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+        <div class="glass-modal border border-slate-500/30 rounded-2xl max-w-2xl w-full p-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button type="button" onclick="closeDrugDetailModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white font-bold text-xl">&times;</button>
             <span id="modalCategoryTag" class="text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-md border border-teal-500/20"></span>
             <h3 id="modalDrugTitle" class="text-2xl font-black text-white mt-2"></h3>
@@ -272,7 +401,7 @@
 
     <!-- TUTORIAL MODAL -->
     <div id="tutorialModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-slate-900 border border-cyan-500/40 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+        <div class="glass-modal border border-cyan-500/40 rounded-2xl max-w-2xl w-full p-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button type="button" onclick="closeTutorialModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white font-bold text-xl">&times;</button>
             <span id="tutBadge" class="text-xs font-bold uppercase text-cyan-300 bg-cyan-500/15 px-2.5 py-1 rounded-md"></span>
             <h3 id="tutTitle" class="text-xl font-black text-white mt-2"></h3>
@@ -283,7 +412,7 @@
 
     <!-- VIDEO PLAYER MODAL -->
     <div id="videoPlayerModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl max-w-3xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+        <div class="glass-modal border border-emerald-500/40 rounded-2xl max-w-3xl w-full p-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
             <button type="button" onclick="closeVideoPlayerModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white font-bold text-xl">&times;</button>
             <span id="vidCategoryBadge" class="text-[10px] font-bold uppercase text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full"></span>
             <h3 id="vidTitle" class="text-lg font-black text-white mt-2 mb-3"></h3>
@@ -296,6 +425,42 @@
                 <input type="range" id="vidProgressSlider" min="0" max="100" value="0" oninput="scrubVideo(this.value)" class="flex-1 accent-emerald-400">
             </div>
             <div id="vidChaptersRow" class="flex flex-wrap gap-1.5 mt-3"></div>
+            <!-- Like, Subscribe, Automatic & Comment Controls -->
+            <div class="mt-4 pt-4 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="modalLikeBtn" onclick="toggleVideoLike(activeVideoObj ? activeVideoObj.id : '')" class="glass-btn bg-slate-800/70 hover:bg-rose-500/25 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-600/50 flex items-center gap-1.5">
+                        <i class="fa-solid fa-thumbs-up"></i>
+                        <span id="modalLikeLabel">Like</span>
+                        <span id="modalLikeCount" class="font-mono text-[11px]">0</span>
+                    </button>
+                    <button type="button" id="modalSubscribeBtn" onclick="toggleChannelSubscribe()" class="glass-btn bg-rose-600/30 hover:bg-rose-600/50 text-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-400/40 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bell"></i>
+                        <span id="modalSubscribeLabel">Subscribe</span>
+                    </button>
+                    <button type="button" id="modalAutoPlayBtn" onclick="toggleAutoPlayMode()" class="glass-btn bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 px-3 py-1.5 rounded-xl text-xs font-bold border border-cyan-400/35 flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span id="modalAutoPlayLabel">Automatic: OFF</span>
+                    </button>
+                    <button type="button" onclick="focusVideoCommentInput()" class="glass-btn bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-400/35 flex items-center gap-1.5">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Comment</span>
+                        <span id="modalCommentCount" class="font-mono text-[11px]">0</span>
+                    </button>
+                </div>
+                <a href="videos/" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-300 hover:underline font-semibold flex items-center gap-1">
+                    <i class="fa-solid fa-folder-open"></i> Video Folder
+                </a>
+            </div>
+            <!-- Comments Drawer -->
+            <div class="mt-4 bg-slate-950/60 border border-slate-700/50 rounded-xl p-3.5 space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-teal-300">Student &amp; Clinical Comments</h4>
+                <form onsubmit="submitVideoComment(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="vidCommentAuthor" placeholder="Your name (optional)" class="sm:w-40 glass-input text-xs text-white px-3 py-2 rounded-lg focus:outline-none focus:border-teal-400">
+                    <input type="text" id="vidCommentInput" placeholder="Write a comment or clinical question..." required class="flex-1 glass-input text-xs text-white px-3 py-2 rounded-lg focus:outline-none focus:border-teal-400">
+                    <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-lg shrink-0">Post</button>
+                </form>
+                <div id="vidCommentsList" class="space-y-2 max-h-40 overflow-y-auto custom-scrollbar pr-1"></div>
+            </div>
         </div>
     </div>
 
@@ -840,7 +1005,7 @@
             grid.innerHTML = '';
             tutorialsData.forEach(tut => {
                 const card = document.createElement('div');
-                card.className = 'bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between';
+                card.className = 'glass-card rounded-xl p-4 flex flex-col justify-between';
                 card.innerHTML = `<div><span class="text-[10px] font-bold uppercase text-cyan-300 bg-cyan-500/15 px-2 py-0.5 rounded">${tut.badge}</span><h3 class="text-sm font-bold text-white mt-2">${tut.title}</h3><p class="text-xs text-slate-400 mt-1 mb-4">${tut.summary}</p></div><button type="button" class="w-full bg-slate-900 hover:bg-cyan-600 hover:text-slate-950 text-cyan-300 text-xs font-bold py-2 rounded-lg border border-slate-800">Open Tutorial</button>`;
                 card.querySelector('button').onclick = () => openTutorialModal(tut);
                 grid.appendChild(card);
@@ -869,14 +1034,203 @@
             });
         }
 
+        // === VIDEO INTERACTION STATE (LIKE, SUBSCRIBE, AUTOMATIC, COMMENTING) ===
+        let videoInteractionsState = {
+            subscribed: false,
+            subscriberCount: 12400,
+            autoPlay: false,
+            likes: {},
+            comments: {}
+        };
+        try {
+            const savedVidState = localStorage.getItem('du_video_interactions_v1');
+            if (savedVidState) videoInteractionsState = { ...videoInteractionsState, ...JSON.parse(savedVidState) };
+        } catch (e) {}
+
+        function saveVideoInteractionsState() {
+            try { localStorage.setItem('du_video_interactions_v1', JSON.stringify(videoInteractionsState)); } catch (e) {}
+        }
+
+        function getVideoLikeData(vidId) {
+            if (!videoInteractionsState.likes[vidId]) {
+                videoInteractionsState.likes[vidId] = { liked: false, count: 48 + (vidId.charCodeAt(vidId.length - 1) % 30) };
+            }
+            return videoInteractionsState.likes[vidId];
+        }
+
+        function getVideoComments(vidId) {
+            if (!videoInteractionsState.comments[vidId]) {
+                videoInteractionsState.comments[vidId] = [
+                    { author: 'Dr. Devis N', text: 'Welcome! Drop your clinical questions below.', time: 'Pinned' }
+                ];
+            }
+            return videoInteractionsState.comments[vidId];
+        }
+
+        function toggleVideoLike(vidId, e) {
+            if (e) e.stopPropagation();
+            if (!vidId) return;
+            const data = getVideoLikeData(vidId);
+            data.liked = !data.liked;
+            data.count += data.liked ? 1 : -1;
+            saveVideoInteractionsState();
+            renderVideosGrid();
+            updateModalVideoActionButtons();
+        }
+
+        function toggleChannelSubscribe(e) {
+            if (e) e.stopPropagation();
+            videoInteractionsState.subscribed = !videoInteractionsState.subscribed;
+            videoInteractionsState.subscriberCount += videoInteractionsState.subscribed ? 1 : -1;
+            saveVideoInteractionsState();
+            updateChannelSubscribeUI();
+            renderVideosGrid();
+            updateModalVideoActionButtons();
+        }
+
+        function updateChannelSubscribeUI() {
+            const subLabel = document.getElementById('channelSubscribeLabel');
+            const subCount = document.getElementById('channelSubscriberCount');
+            const subBtn = document.getElementById('channelSubscribeBtn');
+            if (subLabel) subLabel.innerText = videoInteractionsState.subscribed ? 'Subscribed' : 'Subscribe';
+            if (subCount) subCount.innerText = (videoInteractionsState.subscriberCount / 1000).toFixed(1) + 'K';
+            if (subBtn) {
+                subBtn.className = videoInteractionsState.subscribed
+                    ? 'glass-btn bg-emerald-500/30 hover:bg-emerald-500/40 text-emerald-200 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-400/40 flex items-center gap-1.5 transition-all'
+                    : 'glass-btn bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-400/35 flex items-center gap-1.5 transition-all';
+            }
+            const autoLabel = document.getElementById('globalAutoPlayLabel');
+            if (autoLabel) autoLabel.innerText = `Automatic: ${videoInteractionsState.autoPlay ? 'ON' : 'OFF'}`;
+        }
+
+        function toggleAutoPlayMode(e) {
+            if (e) e.stopPropagation();
+            videoInteractionsState.autoPlay = !videoInteractionsState.autoPlay;
+            saveVideoInteractionsState();
+            updateChannelSubscribeUI();
+            renderVideosGrid();
+            updateModalVideoActionButtons();
+        }
+
+        function openVideoCommentsFromCard(vid, e) {
+            if (e) e.stopPropagation();
+            openVideoPlayerModal(vid);
+            setTimeout(focusVideoCommentInput, 120);
+        }
+
+        function focusVideoCommentInput() {
+            const inp = document.getElementById('vidCommentInput');
+            if (inp) inp.focus();
+        }
+
+        function submitVideoComment(e) {
+            e.preventDefault();
+            if (!activeVideoObj) return;
+            const authorEl = document.getElementById('vidCommentAuthor');
+            const inputEl = document.getElementById('vidCommentInput');
+            const text = inputEl.value.trim();
+            if (!text) return;
+            const author = (authorEl.value || '').trim() || 'Pharmacy Student';
+            const list = getVideoComments(activeVideoObj.id);
+            list.unshift({ author, text, time: 'Just now' });
+            inputEl.value = '';
+            saveVideoInteractionsState();
+            renderModalVideoComments();
+            renderVideosGrid();
+        }
+
+        function renderModalVideoComments() {
+            const listEl = document.getElementById('vidCommentsList');
+            const countEl = document.getElementById('modalCommentCount');
+            if (!listEl || !activeVideoObj) return;
+            const comments = getVideoComments(activeVideoObj.id);
+            if (countEl) countEl.innerText = comments.length;
+            listEl.innerHTML = comments.map(c => `
+                <div class="bg-slate-900/70 border border-white/10 rounded-lg px-3 py-2">
+                    <div class="flex justify-between items-center text-[10px]">
+                        <strong class="text-teal-300">${c.author}</strong>
+                        <span class="text-slate-400">${c.time}</span>
+                    </div>
+                    <p class="text-xs text-slate-200 mt-0.5">${c.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateModalVideoActionButtons() {
+            if (!activeVideoObj) return;
+            const likeData = getVideoLikeData(activeVideoObj.id);
+            const mLikeLabel = document.getElementById('modalLikeLabel');
+            const mLikeCount = document.getElementById('modalLikeCount');
+            const mLikeBtn = document.getElementById('modalLikeBtn');
+            if (mLikeLabel) mLikeLabel.innerText = likeData.liked ? 'Liked' : 'Like';
+            if (mLikeCount) mLikeCount.innerText = likeData.count;
+            if (mLikeBtn) {
+                mLikeBtn.className = likeData.liked
+                    ? 'glass-btn bg-rose-500/35 text-rose-100 px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-400/50 flex items-center gap-1.5'
+                    : 'glass-btn bg-slate-800/70 hover:bg-rose-500/25 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-600/50 flex items-center gap-1.5';
+            }
+            const mSubLabel = document.getElementById('modalSubscribeLabel');
+            if (mSubLabel) mSubLabel.innerText = videoInteractionsState.subscribed ? 'Subscribed' : 'Subscribe';
+            const mAutoLabel = document.getElementById('modalAutoPlayLabel');
+            if (mAutoLabel) mAutoLabel.innerText = `Automatic: ${videoInteractionsState.autoPlay ? 'ON' : 'OFF'}`;
+            renderModalVideoComments();
+        }
+
+        async function syncVideosFolderFromGitHub() {
+            const statusEl = document.getElementById('folderVideosStatus');
+            try {
+                const res = await fetch('https://api.github.com/repos/PHOENIXDEVIS/phoenixdevis.github.io/contents/videos');
+                if (!res.ok) return;
+                const files = await res.json();
+                if (!Array.isArray(files)) return;
+                const videoFiles = files.filter(f => /\.(mp4|webm|mov|m4v|ogg)$/i.test(f.name));
+                if (videoFiles.length && statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.innerHTML = `<i class="fa-solid fa-folder-open mr-1.5"></i> Synced ${videoFiles.length} video file(s) from your <strong>videos/</strong> folder: ` +
+                        videoFiles.map(v => `<a href="${v.download_url}" target="_blank" rel="noopener noreferrer" class="underline font-bold ml-2">${v.name}</a>`).join('');
+                }
+            } catch (e) {}
+        }
+
         function renderVideosGrid() {
             const grid = document.getElementById('videosGrid');
+            if (!grid) return;
             grid.innerHTML = '';
             const list = selectedVideoFilter === 'All' ? videosData : videosData.filter(v => v.category === selectedVideoFilter);
             list.forEach(vid => {
+                const likeData = getVideoLikeData(vid.id);
+                const commentCount = getVideoComments(vid.id).length;
                 const card = document.createElement('div');
-                card.className = 'bg-slate-950 border border-slate-800 hover:border-emerald-500/50 rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between';
-                card.innerHTML = `<div class="relative h-28 bg-slate-900 flex items-center justify-center border-b border-slate-800 watermarked-frame"><div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:${vid.color}33;border:1px solid ${vid.color}"><i class="fa-solid fa-play text-white text-xs"></i></div><span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-950 text-emerald-300">${vid.category}</span><span class="absolute top-2 right-2 text-[10px] font-mono text-slate-300">${vid.duration}</span></div><div class="p-3"><h3 class="text-xs font-bold text-white">${vid.title}</h3><span class="mt-2 text-[11px] font-bold text-emerald-400 block">Watch Video</span></div>`;
+                card.className = 'glass-card rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between';
+                card.innerHTML = `
+                    <div class="relative h-28 bg-slate-900/60 flex items-center justify-center border-b border-white/10 watermarked-frame">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:${vid.color}33;border:1px solid ${vid.color}">
+                            <i class="fa-solid fa-play text-white text-xs"></i>
+                        </div>
+                        <span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-950/80 text-emerald-300">${vid.category}</span>
+                        <span class="absolute top-2 right-2 text-[10px] font-mono text-slate-200 bg-slate-950/70 px-1.5 py-0.5 rounded">${vid.duration}</span>
+                    </div>
+                    <div class="p-3 space-y-2.5">
+                        <h3 class="text-xs font-bold text-white leading-snug">${vid.title}</h3>
+                        <div class="grid grid-cols-2 gap-1.5 pt-1">
+                            <button type="button" data-action="like" class="text-[10px] font-bold px-2 py-1.5 rounded-lg border flex items-center justify-center gap-1 ${likeData.liked ? 'bg-rose-500/30 border-rose-400/50 text-rose-200' : 'bg-slate-950/50 border-white/10 text-slate-300 hover:border-rose-400/40'}">
+                                <i class="fa-solid fa-thumbs-up"></i><span>${likeData.liked ? 'Liked' : 'Like'} (${likeData.count})</span>
+                            </button>
+                            <button type="button" data-action="subscribe" class="text-[10px] font-bold px-2 py-1.5 rounded-lg border flex items-center justify-center gap-1 ${videoInteractionsState.subscribed ? 'bg-emerald-500/25 border-emerald-400/40 text-emerald-200' : 'bg-slate-950/50 border-white/10 text-rose-300 hover:border-rose-400/40'}">
+                                <i class="fa-solid fa-bell"></i><span>${videoInteractionsState.subscribed ? 'Subscribed' : 'Subscribe'}</span>
+                            </button>
+                            <button type="button" data-action="automatic" class="text-[10px] font-bold px-2 py-1.5 rounded-lg border flex items-center justify-center gap-1 ${videoInteractionsState.autoPlay ? 'bg-cyan-500/25 border-cyan-400/40 text-cyan-200' : 'bg-slate-950/50 border-white/10 text-cyan-300 hover:border-cyan-400/40'}">
+                                <i class="fa-solid fa-rotate"></i><span>Auto ${videoInteractionsState.autoPlay ? 'ON' : 'OFF'}</span>
+                            </button>
+                            <button type="button" data-action="comment" class="text-[10px] font-bold px-2 py-1.5 rounded-lg border bg-slate-950/50 border-white/10 text-emerald-300 hover:border-emerald-400/40 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-comment-dots"></i><span>Comment (${commentCount})</span>
+                            </button>
+                        </div>
+                    </div>`;
+                card.querySelector('[data-action="like"]').onclick = (e) => toggleVideoLike(vid.id, e);
+                card.querySelector('[data-action="subscribe"]').onclick = (e) => toggleChannelSubscribe(e);
+                card.querySelector('[data-action="automatic"]').onclick = (e) => { toggleAutoPlayMode(e); if (videoInteractionsState.autoPlay) openVideoPlayerModal(vid); };
+                card.querySelector('[data-action="comment"]').onclick = (e) => openVideoCommentsFromCard(vid, e);
                 card.onclick = () => openVideoPlayerModal(vid);
                 grid.appendChild(card);
             });
@@ -886,17 +1240,20 @@
             activeVideoObj = vid; videoProgress = 0; videoPlaying = true;
             document.getElementById('vidCategoryBadge').innerText = vid.category;
             document.getElementById('vidTitle').innerText = vid.title;
+            document.getElementById('vidPlayPauseBtn').innerText = 'Pause';
+            document.getElementById('vidProgressSlider').value = 0;
             const row = document.getElementById('vidChaptersRow');
             row.innerHTML = '';
             vid.chapters.forEach((ch, idx) => {
                 const b = document.createElement('button');
                 b.type = 'button';
-                b.className = 'text-[11px] bg-slate-950 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700';
+                b.className = 'text-[11px] bg-slate-950/70 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700';
                 b.innerText = `${ch.time} • ${ch.label}`;
                 b.onclick = () => { videoProgress = Math.floor((idx / vid.chapters.length) * 100); document.getElementById('vidProgressSlider').value = videoProgress; updateVideoCaption(); };
                 row.appendChild(b);
             });
             document.getElementById('videoPlayerModal').classList.replace('hidden', 'flex');
+            updateModalVideoActionButtons();
             updateVideoCaption();
             startVideoLoops();
         }
@@ -911,7 +1268,18 @@
         }
         function startVideoLoops() {
             clearInterval(videoTimer); cancelAnimationFrame(animFrameId);
-            videoTimer = setInterval(() => { if (!videoPlaying) return; videoProgress = (videoProgress + 1) % 101; document.getElementById('vidProgressSlider').value = videoProgress; updateVideoCaption(); }, 350);
+            videoTimer = setInterval(() => {
+                if (!videoPlaying) return;
+                if (videoProgress >= 100 && videoInteractionsState.autoPlay && activeVideoObj) {
+                    const currentIdx = videosData.findIndex(v => v.id === activeVideoObj.id);
+                    const nextVid = videosData[(currentIdx + 1) % videosData.length];
+                    openVideoPlayerModal(nextVid);
+                    return;
+                }
+                videoProgress = (videoProgress + 1) % 101;
+                document.getElementById('vidProgressSlider').value = videoProgress;
+                updateVideoCaption();
+            }, 350);
             drawVideoCanvas();
         }
         function drawVideoCanvas() {
@@ -934,7 +1302,7 @@
             document.getElementById('oncologyCountBadge').innerText = `${data.length} Agents`;
             data.forEach(drug => {
                 const card = document.createElement('div');
-                card.className = 'bg-slate-950/90 border border-rose-900/40 rounded-xl p-4 flex flex-col justify-between';
+                card.className = 'glass-card border border-rose-500/25 rounded-xl p-4 flex flex-col justify-between';
                 card.innerHTML = `<div><div class="flex justify-between items-start gap-2"><h3 class="text-base font-bold text-rose-200">${drug.name}</h3><span class="text-[10px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded">${drug.category}</span></div><p class="text-xs text-slate-400 italic mb-2">Brand: ${drug.generic}</p><p class="text-xs text-slate-300 line-clamp-2 mb-2"><strong>MoA:</strong> ${drug.moa}</p></div><button type="button" class="w-full bg-rose-900/40 hover:bg-rose-800 text-rose-200 text-xs font-semibold py-2 rounded-lg">View Complete Profile</button>`;
                 card.querySelector('button').onclick = () => openDrugDetailModal(drug);
                 container.appendChild(card);
@@ -951,7 +1319,7 @@
             const start = (currentPage - 1) * ITEMS_PER_PAGE;
             data.slice(start, start + ITEMS_PER_PAGE).forEach(drug => {
                 const card = document.createElement('div');
-                card.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between';
+                card.className = 'glass-card rounded-xl p-4 flex flex-col justify-between';
                 card.innerHTML = `<div><div class="flex justify-between items-start gap-2"><h3 class="text-base font-bold text-white">${drug.name}</h3><span class="text-[10px] bg-teal-500/10 text-teal-400 px-2 py-0.5 rounded">${drug.category}</span></div><p class="text-xs text-slate-400 italic mb-2">Brand: ${drug.generic}</p><p class="text-xs text-slate-300 line-clamp-2 mb-1"><strong>MoA:</strong> ${drug.moa}</p><p class="text-xs text-slate-400 line-clamp-1 mb-2"><strong>Dosage:</strong> ${drug.dosage}</p></div><button type="button" class="w-full bg-slate-900 hover:bg-teal-600 hover:text-slate-950 text-slate-200 text-xs font-semibold py-2 rounded-lg border border-slate-700">Access Specs</button>`;
                 card.querySelector('button').onclick = () => openDrugDetailModal(drug);
                 container.appendChild(card);
@@ -966,9 +1334,9 @@
             container.innerHTML = '';
             downloadableFiles.forEach(file => {
                 const card = document.createElement('div');
-                card.className = 'bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between';
+                card.className = 'glass-card rounded-xl p-4 flex flex-col justify-between';
                 card.innerHTML = `<div><h4 class="text-xs font-bold text-white">${file.title}</h4><span class="text-[10px] text-slate-400 uppercase font-mono">${file.type} • ${file.size}</span><p class="text-[11px] text-slate-400 mt-2 mb-3">${file.desc}</p></div><button type="button" class="w-full bg-teal-600/20 hover:bg-teal-600 text-teal-300 hover:text-slate-950 text-xs font-bold py-2 rounded-lg">Download File</button>`;
-                card.querySelector('button').onclick = () => { totalViewsCount++; liveAdsenseEarnings += 0.05; updateAccountingDashboardUI(); alert(`Downloading ${file.title} (.${file.type})`); };
+                card.querySelector('button').onclick = () => { totalViewsCount++; liveAdsenseEarnings += 0.05; updateAccountingDashboardUI(); showGlassToast(`Downloading ${file.title} (.${file.type})`); };
                 container.appendChild(card);
             });
             document.getElementById('adminFileCount').innerText = downloadableFiles.length;
@@ -1036,7 +1404,222 @@
             document.getElementById('statAdsenseEarnings').innerText = `$${liveAdsenseEarnings.toFixed(2)}`;
             document.getElementById('statTotalDrugsCount').innerText = `${generalMedicinesDatabase.length + anticancerDatabase.length}+`;
         }
-        function withdrawCommission() { alert(`AdSense Payout Initiated: $${liveAdsenseEarnings.toFixed(2)} (ca-pub-3981573871349138)`); }
+        
+        function showGlassToast(message) {
+            let toast = document.getElementById('duGlassToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'duGlassToast';
+                toast.className = 'fixed top-20 right-5 z-[60] glass-modal border border-teal-400/40 text-teal-200 text-xs font-bold px-4 py-3 rounded-xl shadow-2xl transition-opacity duration-300';
+                document.body.appendChild(toast);
+            }
+            toast.innerText = message;
+            toast.style.opacity = '1';
+            clearTimeout(window._duToastTimer);
+            window._duToastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 3000);
+        }
+
+        function withdrawCommission() { showGlassToast(`AdSense Payout Initiated: $${liveAdsenseEarnings.toFixed(2)} (ca-pub-3981573871349138)`); }
+
+        // === AUTOMATIC MULTI-PAGE SYNCING CHATBOT ENGINE ===
+        let chatbotSyncedPages = [
+            { page: 'index.html', title: 'Drug Universe Home & Pharmacopoeia', content: 'Drug Universe DoseAfrica Victoria University Kampala Ask Dr. Devis N 250+ drugs oncology protocols tutorials videos.' },
+            { page: 'about.html', title: 'About Drug Universe', content: 'Educational Pharmacopoeia and Student Resource Portal created by Dr. Devis N at Victoria University Kampala Uganda for health program students.' },
+            { page: 'privacy.html', title: 'Privacy Policy', content: 'Educational portal privacy policy and Google AdSense ca-pub-3981573871349138 compliance.' },
+            { page: 'terms.html', title: 'Terms & Disclaimer', content: 'Educational purposes only for health program students. Not medical advice. Always consult a qualified healthcare professional.' },
+            { page: 'contact.html', title: 'Contact Dr. Devis N', content: 'WhatsApp +256794568447, TikTok @dr.devis.n.pharma, Instagram @dr.devisnpharmd, Bluesky dr-devis-n, LinkedIn DrugUniverse.' },
+            { page: 'videos/', title: 'Video Folder', content: 'Pharmacology video lectures including Pharmacokinetics, Oncology, Antibiotics, Cardiology, and Calculations.' }
+        ];
+        let chatbotInitialized = false;
+
+        async function syncAllPagesForChatbot(manual = false) {
+            const statusEl = document.getElementById('duChatbotSyncStatus');
+            if (statusEl) statusEl.innerText = 'Syncing all pages...';
+            const portalLinks = ['about.html', 'privacy.html', 'terms.html', 'contact.html', 'ads.txt'];
+            let liveSyncedCount = 0;
+
+            for (const pageUrl of portalLinks) {
+                try {
+                    const res = await fetch(pageUrl);
+                    if (res.ok) {
+                        const raw = await res.text();
+                        let title = pageUrl;
+                        let text = raw;
+                        if (pageUrl.endsWith('.html')) {
+                            const doc = new DOMParser().parseFromString(raw, 'text/html');
+                            title = doc.title || pageUrl;
+                            text = (doc.body ? doc.body.innerText : raw).replace(/\s+/g, ' ').trim();
+                        }
+                        const existingIdx = chatbotSyncedPages.findIndex(p => p.page === pageUrl);
+                        const record = { page: pageUrl, title, content: text.slice(0, 4000) };
+                        if (existingIdx >= 0) chatbotSyncedPages[existingIdx] = record;
+                        else chatbotSyncedPages.push(record);
+                        liveSyncedCount++;
+                    }
+                } catch (err) {}
+            }
+
+            const totalDrugs = anticancerDatabase.length + generalMedicinesDatabase.length;
+            if (statusEl) {
+                statusEl.innerText = `Synced: ${totalDrugs} Drugs • ${chatbotSyncedPages.length} Pages`;
+            }
+            if (manual) {
+                appendChatbotMessage('bot', `Synced ${totalDrugs} drugs, ${tutorialsData.length} tutorials, ${videosData.length} videos, and ${chatbotSyncedPages.length} portal pages (${liveSyncedCount} fetched live). Ask me anything!`);
+            }
+        }
+
+        function toggleChatbotWindow() {
+            const win = document.getElementById('duChatbotWindow');
+            win.classList.toggle('hidden');
+            win.classList.toggle('flex');
+            if (!chatbotInitialized) {
+                chatbotInitialized = true;
+                appendChatbotMessage('bot', 'Hello! I am automatically synced with your Drug Universe database (250+ drugs, 20 oncology protocols), tutorials, videos, and all portal pages (about, privacy, terms, contact, videos). How can I help?');
+                syncAllPagesForChatbot(false);
+            }
+        }
+
+        function askChatbotQuick(query) {
+            document.getElementById('duChatbotInput').value = query;
+            handleChatbotSubmit(new Event('submit'));
+        }
+
+        function appendChatbotMessage(sender, htmlContent) {
+            const box = document.getElementById('duChatbotMessages');
+            if (!box) return;
+            const row = document.createElement('div');
+            row.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+            const bubble = document.createElement('div');
+            bubble.className = sender === 'user'
+                ? 'max-w-[85%] bg-teal-500/25 border border-teal-400/40 text-white rounded-2xl rounded-br-sm px-3.5 py-2.5'
+                : 'max-w-[90%] bg-slate-900/75 border border-white/10 text-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 space-y-1.5';
+            bubble.innerHTML = htmlContent;
+            row.appendChild(bubble);
+            box.appendChild(row);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function handleChatbotSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('duChatbotInput');
+            const q = input.value.trim();
+            if (!q) return;
+            appendChatbotMessage('user', q.replace(/</g, '&lt;'));
+            input.value = '';
+            setTimeout(() => {
+                const reply = generateSyncedChatbotReply(q);
+                appendChatbotMessage('bot', reply);
+            }, 180);
+        }
+
+        function generateSyncedChatbotReply(rawQuery) {
+            const q = rawQuery.toLowerCase();
+            const allDrugs = [...anticancerDatabase, ...generalMedicinesDatabase];
+
+            // 1. Check matching drugs
+            const drugMatches = allDrugs.filter(d =>
+                d.name.toLowerCase().includes(q) ||
+                d.generic.toLowerCase().includes(q) ||
+                q.includes(d.name.toLowerCase()) ||
+                d.category.toLowerCase().includes(q) ||
+                d.indication.toLowerCase().includes(q) ||
+                d.moa.toLowerCase().includes(q)
+            );
+
+            if (drugMatches.length > 0 && !q.includes('about') && !q.includes('contact') && !q.includes('privacy') && !q.includes('terms')) {
+                const top = drugMatches[0];
+                const extraCount = drugMatches.length - 1;
+                return `
+                    <div><strong class="text-teal-300">${top.name}</strong> <span class="text-slate-400">(${top.generic})</span></div>
+                    <div><strong>Category:</strong> ${top.category}</div>
+                    <div><strong>Indication:</strong> ${top.indication}</div>
+                    <div><strong>MoA:</strong> ${top.moa}</div>
+                    <div><strong>Dosage:</strong> ${top.dosage}</div>
+                    <div><strong>Cautions:</strong> ${top.cautions}</div>
+                    ${extraCount > 0 ? `<div class="text-[11px] text-cyan-300">+ ${extraCount} other matching drug(s) found in database.</div>` : ''}
+                    <button type="button" onclick="openDrugDetailByName('${top.name.replace(/'/g, "\'")}')" class="mt-1 bg-teal-500/25 hover:bg-teal-500/40 text-teal-200 px-2.5 py-1 rounded-lg border border-teal-400/35 text-[11px] font-bold">Open Full Profile</button>
+                `;
+            }
+
+            // 2. Check tutorials & videos
+            const tutMatch = tutorialsData.find(t => t.title.toLowerCase().includes(q) || t.badge.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q));
+            if (tutMatch) {
+                return `<div><strong class="text-cyan-300">Tutorial: ${tutMatch.title}</strong></div><p>${tutMatch.summary}</p><a href="#tutorialsSection" class="inline-block mt-1 text-[11px] text-cyan-300 underline font-bold">Go to Tutorials Section</a>`;
+            }
+
+            const vidMatch = videosData.find(v => v.title.toLowerCase().includes(q) || v.category.toLowerCase().includes(q) || q.includes('video'));
+            if (vidMatch) {
+                return `<div><strong class="text-emerald-300">Video: ${vidMatch.title}</strong> (${vidMatch.duration})</div><p>Category: ${vidMatch.category}. You can also open the <a href="videos/" target="_blank" class="underline text-emerald-300 font-bold">Video Folder</a> or watch with Like, Subscribe, Automatic &amp; Commenting controls.</p>`;
+            }
+
+            // 3. Check synced pages (about, privacy, terms, contact, etc.)
+            const pageMatch = chatbotSyncedPages.find(p =>
+                q.includes(p.page.replace('.html', '').replace('/', '')) ||
+                p.title.toLowerCase().includes(q) ||
+                p.content.toLowerCase().includes(q)
+            );
+            if (pageMatch) {
+                return `<div><strong class="text-teal-300">Synced Page: ${pageMatch.title}</strong></div><p class="text-slate-300">${pageMatch.content.slice(0, 260)}...</p><a href="${pageMatch.page}" target="_blank" class="inline-block mt-1 text-[11px] text-teal-300 underline font-bold">Open ${pageMatch.page}</a>`;
+            }
+
+            // 4. General summary fallback
+            return `I searched all ${allDrugs.length} drugs, ${tutorialsData.length} tutorials, ${videosData.length} videos, and ${chatbotSyncedPages.length} synced pages. Try asking for a specific drug name (e.g. <em>Amoxicillin</em>, <em>Cisplatin</em>, <em>Coartem</em>), a category, or a page like <em>about</em>, <em>contact</em>, or <em>videos</em>.`;
+        }
+
+        function openDrugDetailByName(name) {
+            const found = [...anticancerDatabase, ...generalMedicinesDatabase].find(d => d.name === name);
+            if (found) openDrugDetailModal(found);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateChannelSubscribeUI();
+            syncVideosFolderFromGitHub();
+            syncAllPagesForChatbot(false);
+        });
     </script>
+
+    <!-- AUTOMATIC MULTI-PAGE SYNCING CHATBOT WIDGET -->
+    <div id="duChatbotContainer" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+        <div id="duChatbotWindow" class="hidden w-[92vw] sm:w-96 max-h-[78vh] glass-modal rounded-2xl flex-col overflow-hidden chat-animate border border-teal-400/35">
+            <div class="px-4 py-3 bg-gradient-to-r from-teal-500/25 via-cyan-500/20 to-emerald-500/25 border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-400 to-emerald-400 flex items-center justify-center text-slate-950 shadow-md">
+                        <i class="fa-solid fa-robot text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-black text-white tracking-wide">Drug Universe Auto-Bot</h3>
+                        <p id="duChatbotSyncStatus" class="text-[10px] text-teal-300 font-mono">Syncing all pages...</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="syncAllPagesForChatbot(true)" title="Re-sync all pages" class="text-slate-300 hover:text-teal-300 p-1.5 rounded-lg hover:bg-white/10 text-xs">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                    <button type="button" onclick="toggleChatbotWindow()" title="Close" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 text-sm font-bold">&times;</button>
+                </div>
+            </div>
+            <div id="duChatbotMessages" class="flex-1 p-3.5 space-y-3 overflow-y-auto custom-scrollbar max-h-80 text-xs"></div>
+            <div class="px-3 py-2 border-t border-white/10 flex flex-wrap gap-1.5 bg-slate-950/40">
+                <button type="button" onclick="askChatbotQuick('Paracetamol dosage')" class="text-[10px] bg-white/5 hover:bg-teal-500/25 text-teal-200 px-2.5 py-1 rounded-full border border-white/10">Paracetamol</button>
+                <button type="button" onclick="askChatbotQuick('Oncology protocols')" class="text-[10px] bg-white/5 hover:bg-rose-500/25 text-rose-200 px-2.5 py-1 rounded-full border border-white/10">Oncology</button>
+                <button type="button" onclick="askChatbotQuick('About Drug Universe')" class="text-[10px] bg-white/5 hover:bg-cyan-500/25 text-cyan-200 px-2.5 py-1 rounded-full border border-white/10">About Page</button>
+                <button type="button" onclick="askChatbotQuick('Contact Dr. Devis')" class="text-[10px] bg-white/5 hover:bg-emerald-500/25 text-emerald-200 px-2.5 py-1 rounded-full border border-white/10">Contact</button>
+            </div>
+            <form onsubmit="handleChatbotSubmit(event)" class="p-3 border-t border-white/10 flex items-center gap-2 bg-slate-950/50">
+                <input type="text" id="duChatbotInput" placeholder="Ask about any drug, video, tutorial, or page..." autocomplete="off"
+                    class="flex-1 glass-input text-xs text-white placeholder-slate-400 px-3 py-2 rounded-xl focus:outline-none focus:border-teal-400">
+                <button type="submit" class="bg-gradient-to-r from-teal-500 to-emerald-400 hover:from-teal-400 hover:to-emerald-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shrink-0">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+        <button type="button" id="duChatbotToggleBtn" onclick="toggleChatbotWindow()"
+            class="glass-btn bg-gradient-to-r from-teal-500/90 via-cyan-500/90 to-emerald-500/90 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-black px-4 py-3 rounded-2xl shadow-2xl border border-teal-200/40 flex items-center gap-2 text-xs transition-all">
+            <i class="fa-solid fa-comments text-sm"></i>
+            <span>Ask Drug Universe</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-950 animate-ping"></span>
+        </button>
+    </div>
+
 </body>
 </html>
