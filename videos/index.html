@@ -1,1 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Folder - DRUG UNIVERSE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body {
+            background: radial-gradient(circle at 14% 16%, rgba(45, 212, 191, 0.14), transparent 38%),
+                        radial-gradient(circle at 86% 14%, rgba(99, 102, 241, 0.15), transparent 36%),
+                        linear-gradient(160deg, #0b1220 0%, #10192d 48%, #0d1526 100%);
+            background-attachment: fixed;
+            color: #e8eef7;
+            line-height: 1.6;
+        }
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(22, 33, 56, 0.62), rgba(30, 44, 72, 0.42));
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(203, 213, 225, 0.14);
+            box-shadow: 0 16px 44px -12px rgba(4, 9, 20, 0.68), inset 0 1px 0 rgba(248, 250, 252, 0.14);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(20, 31, 52, 0.58), rgba(29, 43, 70, 0.36));
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            border: 1px solid rgba(203, 213, 225, 0.12);
+        }
+        .glass-input {
+            background: rgba(11, 18, 32, 0.62);
+            border: 1px solid rgba(203, 213, 225, 0.16);
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased p-4 sm:p-8">
+    <div class="max-w-6xl mx-auto space-y-6">
+        <header class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full border border-emerald-400/30">DRUG UNIVERSE • Video Folder</span>
+                <h1 class="text-2xl font-black text-white mt-2">Pharmacology Video Library</h1>
+                <p class="text-xs text-slate-400">Synced directly from your repository <code class="text-teal-300">videos/</code> folder.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="subBtn" onclick="toggleSubscribe()" class="bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 px-3.5 py-2 rounded-xl text-xs font-bold border border-rose-400/35 flex items-center gap-1.5">
+                    <i class="fa-solid fa-bell"></i><span id="subLabel">Subscribe</span>
+                </button>
+                <button type="button" id="autoBtn" onclick="toggleAuto()" class="bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 px-3.5 py-2 rounded-xl text-xs font-bold border border-cyan-400/30 flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate"></i><span id="autoLabel">Automatic: OFF</span>
+                </button>
+                <a href="../index.html" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i><span>Back to Portal</span>
+                </a>
+            </div>
+        </header>
 
+        <section id="playerSection" class="glass-panel rounded-2xl p-5 hidden space-y-4">
+            <h2 id="activeTitle" class="text-lg font-bold text-white"></h2>
+            <video id="mainPlayer" controls class="w-full max-h-[480px] rounded-xl bg-slate-950 border border-white/10"></video>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="likeActive()" class="bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-400/35">
+                    <i class="fa-solid fa-thumbs-up mr-1"></i> <span id="activeLikeLabel">Like</span> (<span id="activeLikeCount">0</span>)
+                </button>
+                <button type="button" onclick="toggleSubscribe()" class="bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-400/35">
+                    <i class="fa-solid fa-bell mr-1"></i> <span id="playerSubLabel">Subscribe</span>
+                </button>
+                <button type="button" onclick="toggleAuto()" class="bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 px-3 py-1.5 rounded-xl text-xs font-bold border border-cyan-400/35">
+                    <i class="fa-solid fa-rotate mr-1"></i> <span id="playerAutoLabel">Automatic: OFF</span>
+                </button>
+            </div>
+            <div class="bg-slate-950/50 border border-white/10 rounded-xl p-4 space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-teal-300">Comments</h3>
+                <form onsubmit="postComment(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="cAuthor" placeholder="Your name (optional)" class="sm:w-44 glass-input text-xs px-3 py-2 rounded-lg">
+                    <input type="text" id="cText" placeholder="Write a comment..." required class="flex-1 glass-input text-xs px-3 py-2 rounded-lg">
+                    <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-lg">Post</button>
+                </form>
+                <div id="cList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            </div>
+        </section>
+
+        <section id="folderGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="glass-card rounded-xl p-6 text-sm text-slate-300 col-span-full">Loading videos from your <code>videos/</code> folder...</div>
+        </section>
+    </div>
+
+    <script>
+        let state = { subscribed: false, subscriberCount: 12400, autoPlay: false, likes: {}, comments: {} };
+        try { const s = localStorage.getItem('du_video_interactions_v1'); if (s) state = { ...state, ...JSON.parse(s) }; } catch (e) {}
+        function saveState() { try { localStorage.setItem('du_video_interactions_v1', JSON.stringify(state)); } catch (e) {} }
+
+        let videoFiles = [];
+        let activeIdx = -1;
+
+        function updateHeaderUI() {
+            document.getElementById('subLabel').innerText = state.subscribed ? 'Subscribed' : 'Subscribe';
+            document.getElementById('playerSubLabel').innerText = state.subscribed ? 'Subscribed' : 'Subscribe';
+            document.getElementById('autoLabel').innerText = `Automatic: ${state.autoPlay ? 'ON' : 'OFF'}`;
+            document.getElementById('playerAutoLabel').innerText = `Automatic: ${state.autoPlay ? 'ON' : 'OFF'}`;
+        }
+
+        function toggleSubscribe() { state.subscribed = !state.subscribed; saveState(); updateHeaderUI(); renderCards(); }
+        function toggleAuto() { state.autoPlay = !state.autoPlay; saveState(); updateHeaderUI(); renderCards(); }
+
+        function getLikes(id) {
+            if (!state.likes[id]) state.likes[id] = { liked: false, count: 12 };
+            return state.likes[id];
+        }
+        function getComments(id) {
+            if (!state.comments[id]) state.comments[id] = [];
+            return state.comments[id];
+        }
+
+        function likeVideo(id, e) {
+            if (e) e.stopPropagation();
+            const l = getLikes(id);
+            l.liked = !l.liked;
+            l.count += l.liked ? 1 : -1;
+            saveState();
+            renderCards();
+            if (activeIdx >= 0 && videoFiles[activeIdx].name === id) updatePlayerMeta();
+        }
+        function likeActive() { if (activeIdx >= 0) likeVideo(videoFiles[activeIdx].name); }
+
+        function playVideo(idx) {
+            activeIdx = idx;
+            const file = videoFiles[idx];
+            document.getElementById('playerSection').classList.remove('hidden');
+            document.getElementById('activeTitle').innerText = file.name;
+            const player = document.getElementById('mainPlayer');
+            player.src = file.download_url;
+            player.play().catch(() => {});
+            updatePlayerMeta();
+        }
+
+        function updatePlayerMeta() {
+            const id = videoFiles[activeIdx].name;
+            const l = getLikes(id);
+            document.getElementById('activeLikeLabel').innerText = l.liked ? 'Liked' : 'Like';
+            document.getElementById('activeLikeCount').innerText = l.count;
+            const list = getComments(id);
+            document.getElementById('cList').innerHTML = list.length
+                ? list.map(c => `<div class="bg-slate-900/70 border border-white/10 rounded-lg px-3 py-2 text-xs"><strong class="text-teal-300">${c.author}</strong> <span class="text-slate-400 text-[10px]">${c.time}</span><p class="mt-0.5 text-slate-200">${c.text}</p></div>`).join('')
+                : '<p class="text-xs text-slate-400">No comments yet. Be the first to comment!</p>';
+        }
+
+        function postComment(e) {
+            e.preventDefault();
+            if (activeIdx < 0) return;
+            const id = videoFiles[activeIdx].name;
+            const author = document.getElementById('cAuthor').value.trim() || 'Pharmacy Student';
+            const text = document.getElementById('cText').value.trim();
+            if (!text) return;
+            getComments(id).unshift({ author, text, time: 'Just now' });
+            document.getElementById('cText').value = '';
+            saveState();
+            updatePlayerMeta();
+            renderCards();
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('folderGrid');
+            if (!videoFiles.length) {
+                grid.innerHTML = `<div class="glass-card rounded-xl p-6 text-sm text-slate-300 col-span-full space-y-2">
+                    <p><strong>No video files found in <code>videos/</code> yet.</strong></p>
+                    <p class="text-xs text-slate-400">Upload <code>.mp4</code>, <code>.webm</code>, or <code>.mov</code> files into your GitHub <code>videos/</code> folder and they will appear here automatically.</p>
+                </div>`;
+                return;
+            }
+            grid.innerHTML = videoFiles.map((v, i) => {
+                const l = getLikes(v.name);
+                const cCount = getComments(v.name).length;
+                return `<div onclick="playVideo(${i})" class="glass-card rounded-xl p-4 cursor-pointer space-y-3 hover:border-teal-400/50 transition-all">
+                    <div class="h-28 rounded-lg bg-slate-950/70 border border-white/10 flex items-center justify-center">
+                        <i class="fa-solid fa-circle-play text-4xl text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xs font-bold text-white truncate">${v.name}</h3>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" onclick="likeVideo('${v.name.replace(/'/g, "\\'")}', event)" class="text-[10px] font-bold px-2 py-1.5 rounded-lg border border-white/10 bg-slate-950/50 text-rose-200">
+                            <i class="fa-solid fa-thumbs-up mr-1"></i>${l.liked ? 'Liked' : 'Like'} (${l.count})
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); playVideo(${i});" class="text-[10px] font-bold px-2 py-1.5 rounded-lg border border-white/10 bg-slate-950/50 text-emerald-300">
+                            <i class="fa-solid fa-comment-dots mr-1"></i>Comment (${cCount})
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        document.getElementById('mainPlayer').addEventListener('ended', () => {
+            if (state.autoPlay && videoFiles.length) {
+                playVideo((activeIdx + 1) % videoFiles.length);
+            }
+        });
+
+        async function loadVideos() {
+            updateHeaderUI();
+            try {
+                const res = await fetch('https://api.github.com/repos/PHOENIXDEVIS/phoenixdevis.github.io/contents/videos');
+                const files = await res.json();
+                videoFiles = Array.isArray(files) ? files.filter(f => /\.(mp4|webm|mov|m4v|ogg)$/i.test(f.name)) : [];
+            } catch (e) { videoFiles = []; }
+            renderCards();
+        }
+        loadVideos();
+    </script>
+</body>
+</html>
