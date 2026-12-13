@@ -141,7 +141,7 @@
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-teal-500 selection:text-slate-950">
-    <!-- HEADER WITH OFFICIAL LOGO, LIVE SEARCH & CATEGORY DROPDOWN -->
+<!-- HEADER WITH OFFICIAL LOGO, LIVE SEARCH & CATEGORY DROPDOWN -->
     <header class="glass-header sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row justify-between items-center gap-3.5">
 
@@ -224,7 +224,7 @@
                 </div>
             </div>
 
-            <!-- Search Bar + Category Dropdown Arrow -->
+            <!-- Live Search Bar & Category Dropdown -->
             <div class="w-full lg:flex-1 max-w-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div class="relative flex-1">
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -238,6 +238,19 @@
                     </button>
                     <div id="searchDropdownList" class="absolute left-0 right-0 mt-1.5 bg-slate-900 border border-teal-500/40 rounded-xl shadow-2xl hidden z-50 max-h-80 overflow-y-auto custom-scrollbar divide-y divide-slate-800"></div>
                 </div>
+
+                <div class="relative shrink-0" id="headerCategoryDropdownWrapper">
+                    <button type="button" id="headerCategoryToggleBtn" onclick="toggleHeaderCategoryDropdown()"
+                        class="w-full sm:w-56 glass-input hover:bg-slate-800/70 text-xs font-semibold text-teal-300 px-3.5 py-2.5 rounded-xl hover:border-teal-500/50 transition-all flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-2 truncate">
+                            <i class="fa-solid fa-layer-group text-teal-400"></i>
+                            <span id="headerCategorySelectedLabel" class="truncate">All Categories</span>
+                        </span>
+                        <i id="headerCategoryArrowIcon" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="headerCategoryMenu" class="hidden absolute right-0 left-0 sm:left-auto sm:w-72 mt-1.5 bg-slate-900 border border-teal-500/40 rounded-xl shadow-2xl z-50 max-h-80 overflow-y-auto custom-scrollbar p-1.5 space-y-0.5"></div>
+                </div>
+            </div>
 
             <!-- Quick Actions -->
             <div class="flex items-center space-x-2 shrink-0">
