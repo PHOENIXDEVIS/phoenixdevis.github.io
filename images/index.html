@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Images Gallery - DRUG UNIVERSE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body {
+            background: radial-gradient(circle at 14% 16%, rgba(45, 212, 191, 0.14), transparent 38%),
+                        radial-gradient(circle at 86% 14%, rgba(99, 102, 241, 0.15), transparent 36%),
+                        linear-gradient(160deg, #0b1220 0%, #10192d 48%, #0d1526 100%);
+            background-attachment: fixed;
+            color: #e8eef7;
+            line-height: 1.6;
+        }
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(22, 33, 56, 0.62), rgba(30, 44, 72, 0.42));
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(203, 213, 225, 0.14);
+            box-shadow: 0 16px 44px -12px rgba(4, 9, 20, 0.68), inset 0 1px 0 rgba(248, 250, 252, 0.14);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(20, 31, 52, 0.58), rgba(29, 43, 70, 0.36));
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            border: 1px solid rgba(203, 213, 225, 0.12);
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased p-4 sm:p-8">
+    <div class="max-w-6xl mx-auto space-y-6">
+        <header class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-300 bg-teal-500/20 px-3 py-1 rounded-full border border-teal-400/30">DRUG UNIVERSE • Images Folder</span>
+                <h1 class="text-2xl font-black text-white mt-2">Clinical &amp; Study Images Gallery</h1>
+                <p class="text-xs text-slate-400">Synced directly from your repository <code class="text-teal-300">images/</code> folder.</p>
+            </div>
+            <a href="../index.html" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i><span>Back to Portal</span>
+            </a>
+        </header>
+
+        <section id="imagesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-xl p-6 text-sm text-slate-300 col-span-full">Loading images from your <code>images/</code> folder...</div>
+        </section>
+    </div>
+
+    <script>
+        async function loadImages() {
+            const grid = document.getElementById('imagesGrid');
+            const endpoints = [
+                'https://api.github.com/repos/PHOENIXDEVIS/phoenixdevis.github.io/contents/images',
+                'https://api.github.com/repos/PHOENIXDEVIS/phoenixdevis.github.io/contents/Images'
+            ];
+
+            let images = [];
+            for (const url of endpoints) {
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) continue;
+                    const files = await res.json();
+                    if (Array.isArray(files)) {
+                        images = files.filter(f => /\.(jpe?g|png|gif|webp|svg)$/i.test(f.name));
+                        if (images.length) break;
+                    }
+                } catch (e) {}
+            }
+
+            if (!images.length) {
+                grid.innerHTML = `<div class="glass-card rounded-xl p-6 text-sm text-slate-300 col-span-full space-y-2">
+                    <p><strong>No image files found in <code>images/</code> yet.</strong></p>
+                    <p class="text-xs text-slate-400">Upload <code>.jpg</code>, <code>.png</code>, <code>.webp</code>, or <code>.svg</code> files into your GitHub <code>images/</code> folder and refresh this page.</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = images.map(img => `
+                <a href="${img.download_url}" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl overflow-hidden block hover:border-teal-400/50 transition-all">
+                    <img src="${img.download_url}" alt="${img.name}" class="w-full h-44 object-cover">
+                    <div class="p-3 text-xs font-semibold text-slate-200 truncate">${img.name}</div>
+                </a>
+            `).join('');
+        }
+        loadImages();
+    </script>
+</body>
+</html>
