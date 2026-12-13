@@ -146,20 +146,208 @@
     <header class="glass-header sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
             <!-- Graphic Logo -->
-            <div class="flex items-center space-x-3 cursor-pointer shrink-0" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-400 to-cyan-400 flex items-center justify-center shadow-lg logo-glow border border-teal-300/40">
-                    <svg width="28" height="28" class="w-7 h-7 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM12 9v6m-3-3h6"/>
-                    </svg>
-                </div>
-                <div>
-                    <div class="flex items-center space-x-2">
-                        <h1 class="text-xl font-black tracking-wider bg-gradient-to-r from-teal-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">DRUG UNIVERSE</h1>
-                        <span class="text-[10px] bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/30 font-mono">DoseAfrica</span>
-                    </div>
-                    <p class="text-[11px] text-slate-400 font-medium"> Victoria University Kampala | Ask Dr. DEVIS N</p>
-                </div>
-            </div>
+             <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRUG UNIVERSE - Official Logo</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 42%, #071f0e 0%, #020804 45%, #000000 100%);
+            font-family: 'Segoe UI', 'Montserrat', 'Inter', Arial, sans-serif;
+            padding: 24px;
+        }
+        .du-logo-wrapper {
+            width: 100%;
+            max-width: 760px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            filter: drop-shadow(0 0 36px rgba(34, 197, 94, 0.22));
+        }
+        .du-logo-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        @keyframes duOrbitPulse {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        .du-orbit-dot {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: duOrbitPulse 2.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="du-logo-wrapper">
+        <svg class="du-logo-svg" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DRUG UNIVERSE ESTD 2026 - Knowledge Today. Healthier Tomorrow.">
+            <defs>
+                <!-- Ambient Back Glow -->
+                <radialGradient id="duAmbientGlow" cx="50%" cy="34%" r="44%">
+                    <stop offset="0%" stop-color="#22c55e" stop-opacity="0.38"/>
+                    <stop offset="45%" stop-color="#15803d" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+
+                <!-- 3D Emerald Globe Fill -->
+                <radialGradient id="duGlobeFill" cx="42%" cy="24%" r="68%">
+                    <stop offset="0%" stop-color="#dcfce7"/>
+                    <stop offset="18%" stop-color="#4ade80"/>
+                    <stop offset="52%" stop-color="#16a34a"/>
+                    <stop offset="82%" stop-color="#064e3b"/>
+                    <stop offset="100%" stop-color="#021c0f"/>
+                </radialGradient>
+
+                <!-- Wireframe Grid Gradient -->
+                <linearGradient id="duWireGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ecfccb" stop-opacity="0.95"/>
+                    <stop offset="55%" stop-color="#4ade80" stop-opacity="0.7"/>
+                    <stop offset="100%" stop-color="#052e16" stop-opacity="0.15"/>
+                </linearGradient>
+
+                <!-- Orbital Swoosh Gradient -->
+                <linearGradient id="duOrbitGrad" x1="0%" y1="50%" x2="100%" y2="20%">
+                    <stop offset="0%" stop-color="#22c55e"/>
+                    <stop offset="50%" stop-color="#84cc16"/>
+                    <stop offset="100%" stop-color="#bef264"/>
+                </linearGradient>
+
+                <!-- DRUG Wordmark Metallic Gradient -->
+                <linearGradient id="duDrugText" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="70%" stop-color="#f1f5f9"/>
+                    <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+
+                <!-- UNIVERSE Wordmark Green Gradient -->
+                <linearGradient id="duUniverseText" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#22c55e"/>
+                    <stop offset="50%" stop-color="#86efac"/>
+                    <stop offset="100%" stop-color="#22c55e"/>
+                </linearGradient>
+
+                <!-- Under-pill Reflection Glow -->
+                <radialGradient id="duPillGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#4ade80" stop-opacity="0.85"/>
+                    <stop offset="60%" stop-color="#16a34a" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+
+                <!-- Divider Line Fade -->
+                <linearGradient id="duLineFade" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#22c55e" stop-opacity="0"/>
+                    <stop offset="20%" stop-color="#4ade80" stop-opacity="0.75"/>
+                    <stop offset="50%" stop-color="#86efac" stop-opacity="0.95"/>
+                    <stop offset="80%" stop-color="#4ade80" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- Clip Path for Globe Wireframe -->
+                <clipPath id="duGlobeClip">
+                    <circle cx="400" cy="186" r="108"/>
+                </clipPath>
+
+                <!-- Soft Glow Filter -->
+                <filter id="duSoftGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <!-- Background Glow -->
+            <rect width="800" height="560" fill="#000000"/>
+            <ellipse cx="400" cy="195" rx="280" ry="210" fill="url(#duAmbientGlow)"/>
+
+            <!-- Outer Halo Rings -->
+            <circle cx="400" cy="196" r="188" fill="none" stroke="#22c55e" stroke-opacity="0.22" stroke-width="1.5"/>
+            <circle cx="400" cy="196" r="196" fill="none" stroke="#4ade80" stroke-opacity="0.09" stroke-width="1"/>
+
+            <!-- Back Half of Orbital Ring -->
+            <g transform="rotate(-17 400 186)">
+                <path d="M 244 186 A 156 44 0 0 1 556 186" fill="none" stroke="#4ade80" stroke-opacity="0.45" stroke-width="2.5"/>
+            </g>
+
+            <!-- 3D Globe Sphere -->
+            <circle cx="400" cy="186" r="108" fill="url(#duGlobeFill)"/>
+
+            <!-- Globe Wireframe Grid (Clipped) -->
+            <g clip-path="url(#duGlobeClip)" fill="none" stroke="url(#duWireGrad)" stroke-width="1.8">
+                <!-- Vertical Meridians -->
+                <line x1="400" y1="74" x2="400" y2="298"/>
+                <ellipse cx="400" cy="186" rx="44" ry="110"/>
+                <ellipse cx="400" cy="186" rx="84" ry="110"/>
+                <!-- Horizontal Parallels -->
+                <path d="M 285 130 Q 400 154 515 130"/>
+                <path d="M 285 178 Q 400 206 515 178"/>
+                <path d="M 285 228 Q 400 256 515 228"/>
+            </g>
+
+            <!-- Crisp Top Rim Highlight -->
+            <path d="M 304 136 A 108 108 0 0 1 496 136" fill="none" stroke="#ecfccb" stroke-width="2.5" stroke-opacity="0.8" filter="url(#duSoftGlow)"/>
+
+            <!-- Front Sweeping Orbital Ring + Glowing Dot -->
+            <g transform="rotate(-17 400 186)">
+                <path d="M 242 184 C 242 222, 558 222, 558 184 C 558 214, 242 214, 242 184 Z"
+                      fill="url(#duOrbitGrad)" filter="url(#duSoftGlow)"/>
+                <circle class="du-orbit-dot" cx="548" cy="176" r="6.5" fill="#bef264" filter="url(#duSoftGlow)"/>
+            </g>
+
+            <!-- Dark Fade Behind DRUG Text -->
+            <rect x="190" y="238" width="420" height="72" fill="#000000" fill-opacity="0.58"/>
+
+            <!-- Wordmark: DRUG -->
+            <text x="400" y="308" text-anchor="middle" fill="url(#duDrugText)"
+                  font-size="94" font-weight="900" letter-spacing="10"
+                  font-family="'Arial Black', 'Segoe UI', sans-serif">DRUG</text>
+
+            <!-- Wordmark: UNIVERSE -->
+            <text x="400" y="358" text-anchor="middle" fill="url(#duUniverseText)"
+                  font-size="36" font-weight="800" letter-spacing="15"
+                  font-family="'Segoe UI', Arial, sans-serif">UNIVERSE</text>
+
+            <!-- Upper Divider + Diamond -->
+            <line x1="205" y1="376" x2="385" y2="376" stroke="url(#duLineFade)" stroke-width="1.3"/>
+            <line x1="415" y1="376" x2="595" y2="376" stroke="url(#duLineFade)" stroke-width="1.3"/>
+            <polygon points="400,370 406,376 400,382 394,376" fill="#86efac"/>
+
+            <!-- Pill Badge: ESTD 2026 -->
+            <rect x="262" y="394" width="276" height="44" rx="22" fill="#030d06" fill-opacity="0.85"
+                  stroke="#86efac" stroke-opacity="0.65" stroke-width="1.4"/>
+            <text x="400" y="424" text-anchor="middle" fill="#e2f8e8"
+                  font-size="22" font-weight="700" letter-spacing="8"
+                  font-family="'Segoe UI', Arial, sans-serif">ESTD 2026</text>
+
+            <!-- Subtle Reflection Glow Below Pill -->
+            <ellipse cx="400" cy="442" rx="145" ry="7" fill="url(#duPillGlow)"/>
+            <text x="400" y="466" text-anchor="middle" fill="#4ade80" fill-opacity="0.10"
+                  font-size="20" font-weight="700" letter-spacing="8" transform="scale(1,-1) translate(0,-908)"
+                  font-family="'Segoe UI', Arial, sans-serif">ESTD 2026</text>
+
+            <!-- Bottom Divider + Diamond -->
+            <line x1="120" y1="500" x2="386" y2="500" stroke="url(#duLineFade)" stroke-width="1.2"/>
+            <line x1="414" y1="500" x2="680" y2="500" stroke="url(#duLineFade)" stroke-width="1.2"/>
+            <polygon points="400,494 406,500 400,506 394,500" fill="#86efac"/>
+
+            <!-- Tagline -->
+            <text x="400" y="528" text-anchor="middle" fill="#e2e8f0"
+                  font-size="13" font-weight="600" letter-spacing="4"
+                  font-family="'Segoe UI', Arial, sans-serif">KNOWLEDGE TODAY. <tspan fill="#86efac">&#8226;</tspan> HEALTHIER TOMORROW.</text>
+        </svg>
+    </div>
+</body>
+</html>
             <!-- Search Bar + Category Dropdown Arrow -->
             <div class="w-full lg:flex-1 max-w-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div class="relative flex-1">
